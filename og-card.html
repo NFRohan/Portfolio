@@ -1,22 +1,54 @@
 <!DOCTYPE html>
 <!--
-  Source template for the social share card (Open Graph / Twitter).
-  Rendered to public/og-image.png at 1200x630 via headless Chrome:
+  Source template for the social share card (Open Graph / Twitter), from the
+  "OG card" artboards of the Portfolio redesign canvas. Dark by default; add
+  #light to the URL for the light card. Rendered at 1200x630 via headless Chrome:
 
   chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 \
          --window-size=1200,630 --virtual-time-budget=5000 \
          --screenshot=public/og-image.png file:///<abs-path>/og-card.html
+
+  ...and with file:///<abs-path>/og-card.html#light for public/og-image-light.png.
 -->
 <html lang="en">
 
 <head>
   <meta charset="UTF-8" />
+  <title>Nayeem Fardin — OG card</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap"
     rel="stylesheet" />
+  <script>
+    if (location.hash === '#light') document.documentElement.classList.add('light');
+  </script>
   <style>
+    :root {
+      --bg: #101215;
+      --dot: #FFFFFF17;
+      --card: #1B1E23;
+      --ink: #E8E8E1;
+      --line: #E8E8E1;
+      --sub: #A9AEB6;
+      --card-shadow: #C5F04A;
+      --pop-shadow: #E8E8E1;
+      --lime: #C5F04A;
+      --orange: #FF9F43;
+      --on-accent: #121212;
+    }
+
+    .light {
+      --bg: #E9ECEF;
+      --dot: #12121226;
+      --card: #FFFFFF;
+      --ink: #121212;
+      --line: #121212;
+      --sub: #3F4347;
+      --card-shadow: #121212;
+      --pop-shadow: #121212;
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -31,141 +63,151 @@
     }
 
     body {
-      background: #0D0D0D;
-      background-image: radial-gradient(#1d1d1d 1.6px, transparent 1.6px);
-      background-size: 30px 30px;
-      font-family: 'Space Grotesk', sans-serif;
-      color: #F0F0F0;
+      position: relative;
+      font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
     }
 
-    .frame {
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    .card {
       position: absolute;
-      inset: 34px;
-      border: 4px solid #F0F0F0;
-      box-shadow: 14px 14px 0 #22D1EE;
-      background: #0D0D0D;
-      padding: 48px 56px;
+      left: 40px;
+      top: 36px;
+      width: 1110px;
+      height: 548px;
+      padding: 44px 48px;
+      background: var(--card);
+      border: 3px solid var(--line);
+      box-shadow: 12px 12px 0 var(--card-shadow);
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      gap: 26px;
     }
 
-    /* ---- Brand stack (top-right) ---- */
     .top {
-      position: absolute;
-      top: 48px;
-      right: 56px;
-    }
-
-    .brand {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
     }
 
-    .eyebrow {
-      font-family: 'DM Sans', sans-serif;
+    .prompt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--sub);
+    }
+
+    .prompt i {
+      width: 12px;
+      height: 12px;
+      background: var(--lime);
+      border: 2px solid var(--line);
+      border-radius: 50%;
+    }
+
+    .tag {
+      display: flex;
+      align-items: center;
+      height: 44px;
+      padding: 0 16px;
+      border: 3px solid var(--line);
+      font-size: 17px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      background: var(--card);
+    }
+
+    .tag.url {
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .tag.lime {
+      background: var(--lime);
+      color: var(--on-accent);
+    }
+
+    .tag.orange {
+      background: var(--orange);
+      color: var(--on-accent);
+    }
+
+    h1 {
+      font-size: 116px;
+      line-height: .86;
+      font-weight: 700;
+      letter-spacing: -.045em;
+      text-transform: uppercase;
+    }
+
+    h1 span {
+      color: var(--orange);
+    }
+
+    .role {
+      align-self: flex-start;
+      padding: 10px 20px;
+      background: var(--lime);
+      color: var(--on-accent);
+      border: 3px solid var(--line);
+      box-shadow: 6px 6px 0 var(--pop-shadow);
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .sticker {
+      position: absolute;
+      right: 56px;
+      top: 150px;
+      transform: rotate(5deg);
+      padding: 16px 20px;
+      background: var(--orange);
+      color: var(--on-accent);
+      border: 3px solid var(--line);
+      box-shadow: 6px 6px 0 var(--pop-shadow);
       font-size: 18px;
-      font-weight: 500;
-      letter-spacing: 4px;
+      font-weight: 700;
+      line-height: 1.35;
       text-transform: uppercase;
       text-align: center;
-      color: #9E9E9E;
-      border: 3px solid #2a2a2a;
-      padding: 8px 16px;
     }
-
-    .url {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 19px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      text-align: center;
-      color: #F0F0F0;
-      border: 3px solid #2a2a2a;
-      padding: 8px 16px;
-    }
-
-    /* ---- Main ---- */
-    .name {
-      font-size: 86px;
-      font-weight: 700;
-      line-height: 0.95;
-      letter-spacing: -3px;
-    }
-
-    .title-bar {
-      display: inline-block;
-      align-self: flex-start;
-      background: #22D1EE;
-      color: #0D0D0D;
-      font-size: 38px;
-      font-weight: 600;
-      letter-spacing: -1px;
-      padding: 9px 18px;
-      margin-top: 30px;
-      border: 3px solid #F0F0F0;
-      box-shadow: 6px 6px 0 #0D0D0D;
-    }
-
-    .tagline {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 22px;
-      color: #C8C8C8;
-      margin-top: 28px;
-      max-width: 880px;
-      line-height: 1.45;
-    }
-
-    /* ---- Chips ---- */
-    .chips {
-      display: flex;
-      gap: 12px;
-      flex-wrap: nowrap;
-      margin-top: 36px;
-    }
-
-    .chip {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 20px;
-      font-weight: 500;
-      white-space: nowrap;
-      background: #181818;
-      padding: 11px 16px;
-      border: 3px solid #F0F0F0;
-      border-left-width: 8px;
-    }
-
-    .chip.cyan { border-left-color: #22D1EE; }
-    .chip.orange { border-left-color: #FFB380; }
-    .chip.green { border-left-color: #6BCB77; }
-    .chip.purple { border-left-color: #D4A5FF; }
-
   </style>
 </head>
 
 <body>
-  <div class="frame">
+  <div class="card">
     <div class="top">
-      <div class="brand">
-        <span class="eyebrow">Engineering Portfolio</span>
-        <span class="url">nayeemfardin.vercel.app</span>
-      </div>
+      <span class="prompt mono"><i></i>$ kubectl describe engineer nayeem</span>
+      <span class="tag url mono">nayeemfardin.vercel.app</span>
     </div>
-
-    <div class="main">
-      <div class="name">NAYEEM<br />FARDIN</div>
-      <div class="title-bar">AI-Native Systems Engineer</div>
-      <div class="tagline">AI systems — computer vision, RAG, LLM pipelines — built on
-        production-grade backend foundations: queues, observability, and reliability.</div>
+    <h1>Nayeem<br />Fardin<span>.</span></h1>
+    <div class="role">Platform engineering, with a security habit.</div>
+    <div class="tags mono">
+      <span class="tag lime">AWS · GCP</span>
+      <span class="tag">Kubernetes</span>
+      <span class="tag">Cloud security</span>
+      <span class="tag orange">Incident response</span>
     </div>
-
-    <div class="chips">
-      <span class="chip cyan">Computer Vision</span>
-      <span class="chip orange">RAG / LLM Pipelines</span>
-      <span class="chip green">Distributed Systems</span>
-      <span class="chip purple">Kubernetes · AWS</span>
-    </div>
+    <div class="sticker mono">uptime:<br />so far so good</div>
   </div>
 </body>
 

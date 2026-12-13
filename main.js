@@ -1,282 +1,227 @@
 /* ============================================================
-   main.js — Interactions for Neobrutalist Portfolio
+   main.js — interactions shared by every page
    ============================================================ */
 
 // ---------- Motion Preference ----------
 // CSS handles the declarative animations; this covers the ones only JS can
-// stop (a setInterval) or choose (smooth vs instant scrolling).
+// choose (smooth vs instant scrolling, count-ups).
 const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 const prefersReducedMotion = () => reduceMotionQuery.matches;
 const scrollBehavior = () => (prefersReducedMotion() ? 'auto' : 'smooth');
 
-// ---------- Dark Mode Toggle ----------
-const themeToggle = document.getElementById('themeToggle');
 const htmlEl = document.documentElement;
+const header = document.getElementById('siteHeader');
 
-// Check for saved preference; default to dark
-function getPreferredTheme() {
-  const saved = localStorage.getItem('theme');
-  if (saved) return saved;
-  return 'dark'; // Always default to dark mode when no preference is saved
-}
+// ---------- Theme ----------
+// The inline script in <head> has already applied the saved theme before
+// first paint; this keeps the toggle's state and the browser chrome in sync.
+const themeToggle = document.getElementById('themeToggle');
+const THEME_COLORS = { light: '#E9ECEF', dark: '#101215' };
 
-function setTheme(theme) {
+function applyTheme(theme) {
   htmlEl.setAttribute('data-theme', theme);
-  localStorage.setItem('theme', theme);
-}
-
-// Initialize theme
-setTheme(getPreferredTheme());
-
-themeToggle.addEventListener('click', () => {
-  const current = htmlEl.getAttribute('data-theme');
-  setTheme(current === 'dark' ? 'light' : 'dark');
-});
-
-// ---------- Subtitle Rotation ----------
-const subtitles = [
-  'AI-Native Systems Engineer',
-  'AI Systems Engineer',
-  'Backend & Infrastructure',
-  'Distributed Systems',
-  'Reliability Engineering',
-];
-
-let currentSubtitleIndex = 0;
-const subtitleEl = document.getElementById('subtitle');
-
-if (subtitleEl) {
-  function rotateSubtitle() {
-    // Fade out
-    subtitleEl.style.opacity = '0';
-    subtitleEl.style.transform = 'translateY(8px)';
-
-    setTimeout(() => {
-      currentSubtitleIndex = (currentSubtitleIndex + 1) % subtitles.length;
-      subtitleEl.innerHTML = `<span class="subtitle-text">${subtitles[currentSubtitleIndex]}</span>`;
-      // Fade in
-      subtitleEl.style.opacity = '1';
-      subtitleEl.style.transform = 'translateY(0)';
-    }, 300);
+  if (themeToggle) {
+    themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+    themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   }
-
-  // Initialize first subtitle with styled span
-  subtitleEl.innerHTML = `<span class="subtitle-text">${subtitles[0]}</span>`;
-  subtitleEl.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-
-  // Indefinite motion, so it has to be stoppable rather than just fast.
-  let subtitleTimer = null;
-
-  const startRotation = () => {
-    if (subtitleTimer || prefersReducedMotion()) return;
-    subtitleTimer = setInterval(rotateSubtitle, 2800);
-  };
-
-  const stopRotation = () => {
-    if (!subtitleTimer) return;
-    clearInterval(subtitleTimer);
-    subtitleTimer = null;
-    subtitleEl.innerHTML = `<span class="subtitle-text">${subtitles[currentSubtitleIndex]}</span>`;
-    subtitleEl.style.opacity = '1';
-    subtitleEl.style.transform = 'none';
-  };
-
-  startRotation();
-  reduceMotionQuery.addEventListener('change', () => {
-    prefersReducedMotion() ? stopRotation() : startRotation();
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+    m.setAttribute('content', THEME_COLORS[theme]);
   });
 }
 
-// ---------- Scroll Reveal (IntersectionObserver) ----------
-const revealElements = document.querySelectorAll('.reveal');
+applyTheme(localStorage.getItem('theme') || 'dark');
 
-const revealObserver = new IntersectionObserver(
-  (entries, observer) => {
-    // Stagger only across elements entering in the same batch. Indexing by
-    // DOM position instead would leave a lone element waiting on a delay
-    // meant for neighbours that scrolled past long ago.
-    const entering = entries.filter((entry) => entry.isIntersecting);
-
-    entering.forEach((entry, i) => {
-      const el = entry.target;
-      const delay = entering.length > 1 && !prefersReducedMotion() ? Math.min(i * 70, 350) : 0;
-
-      if (delay) {
-        el.style.transitionDelay = `${delay}ms`;
-        // Most of these are also .brutalist-card, whose hover press shares the
-        // same transition. Leaving the delay set would make hover feel broken,
-        // so drop it once the reveal has run.
-        setTimeout(() => {
-          el.style.transitionDelay = '';
-        }, delay + 700);
-      }
-
-      el.classList.add('visible');
-      observer.unobserve(el); // animate once
-    });
-  },
-  { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-);
-
-revealElements.forEach((el) => revealObserver.observe(el));
-
-// ---------- Navbar Shadow on Scroll ----------
-const nav = document.getElementById('nav');
-
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 20) {
-    nav.classList.add('nav--scrolled');
-  } else {
-    nav.classList.remove('nav--scrolled');
-  }
-});
-
-// ---------- Mobile Hamburger ----------
-const hamburger = document.getElementById('hamburger');
-const mobileMenu = document.getElementById('mobileMenu');
-
-if (hamburger && mobileMenu) {
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    mobileMenu.classList.toggle('active');
-    document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
-  });
-
-  // Close mobile menu when a link is clicked
-  mobileMenu.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('active');
-      mobileMenu.classList.remove('active');
-      document.body.style.overflow = '';
-    });
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', next);
+    applyTheme(next);
   });
 }
 
-// ---------- Smooth Scroll for nav anchors ----------
+// ---------- Mobile Menu ----------
+const menuToggle = document.getElementById('menuToggle');
+const siteMenu = document.getElementById('siteMenu');
+
+function setMenu(open) {
+  if (!header || !menuToggle) return;
+  header.classList.toggle('is-open', open);
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+
+if (menuToggle && siteMenu) {
+  menuToggle.addEventListener('click', () => {
+    setMenu(!header.classList.contains('is-open'));
+  });
+
+  siteMenu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.classList.contains('is-open')) {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
+
+  // Leaving the mobile breakpoint with the menu open would strand the state.
+  window.matchMedia('(min-width: 1081px)').addEventListener('change', (e) => {
+    if (e.matches) setMenu(false);
+  });
+}
+
+// ---------- In-page anchors ----------
+// Offset by the sticky header so a section heading never lands underneath it.
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener('click', (e) => {
     const targetId = anchor.getAttribute('href');
-    if (targetId === '#') return;
-    e.preventDefault();
+    if (targetId === '#' || targetId.length < 2) return;
     const target = document.querySelector(targetId);
-    if (target) {
-      const navHeight = nav.offsetHeight;
-      const targetPosition = target.getBoundingClientRect().top + window.scrollY - navHeight;
-      window.scrollTo({ top: targetPosition, behavior: scrollBehavior() });
-    }
+    if (!target) return;
+    e.preventDefault();
+    const offset = header ? header.offsetHeight + 12 : 0;
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: targetId === '#top' ? 0 : top, behavior: scrollBehavior() });
+    history.replaceState(null, '', targetId);
   });
 });
 
-// ---------- Scroll Spy Navigation ----------
-const sections = document.querySelectorAll('section');
-const navLinks = document.querySelectorAll('.nav__links a');
+// ---------- Scroll Spy ----------
+const spyLinks = [...document.querySelectorAll('.site-nav__links a[href^="#"]')];
+const spySections = spyLinks
+  .map((link) => document.querySelector(link.getAttribute('href')))
+  .filter(Boolean);
 
-window.addEventListener('scroll', () => {
-  let current = '';
+if (spySections.length) {
+  let queued = false;
 
-  // Check if we're at the very bottom of the page
-  const isAtBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 10;
+  const updateSpy = () => {
+    queued = false;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 10;
+    let current = null;
 
-  if (isAtBottom) {
-    // If at bottom, force the last section to be active (usually Contact)
-    const lastSection = sections[sections.length - 1];
-    if (lastSection) {
-      current = lastSection.getAttribute('id');
+    if (atBottom) {
+      current = spySections[spySections.length - 1];
+    } else {
+      spySections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= 160) current = section;
+      });
     }
-  } else {
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop;
-      // Adjust offset to trigger slightly before the section reaches the top
-      if (window.scrollY >= (sectionTop - 150)) {
-        current = section.getAttribute('id');
-      }
+
+    spyLinks.forEach((link) => {
+      const active = current && link.getAttribute('href') === `#${current.id}`;
+      link.classList.toggle('active', Boolean(active));
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
-  }
+  };
 
-  navLinks.forEach(link => {
-    link.classList.remove('active');
-    if (link.getAttribute('href') === `#${current}`) {
-      link.classList.add('active');
-    }
-  });
-});
+  window.addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(updateSpy);
+  }, { passive: true });
+  updateSpy();
+}
+
+// ---------- Scroll Reveal ----------
+const revealElements = document.querySelectorAll('.reveal');
+
+if ('IntersectionObserver' in window && !prefersReducedMotion()) {
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      // Stagger only across elements entering in the same batch.
+      const entering = entries.filter((entry) => entry.isIntersecting);
+      entering.forEach((entry, i) => {
+        const el = entry.target;
+        const delay = entering.length > 1 ? Math.min(i * 70, 280) : 0;
+        if (delay) {
+          el.style.transitionDelay = `${delay}ms`;
+          setTimeout(() => { el.style.transitionDelay = ''; }, delay + 600);
+        }
+        el.classList.add('visible');
+        observer.unobserve(el);
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+  revealElements.forEach((el) => revealObserver.observe(el));
+} else {
+  revealElements.forEach((el) => el.classList.add('visible'));
+}
 
 // ---------- Back to Top ----------
 const backToTopBtn = document.getElementById('backToTopBtn');
 
 if (backToTopBtn) {
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 300) {
-      backToTopBtn.classList.add('show');
-    } else {
-      backToTopBtn.classList.remove('show');
-    }
-  });
+    backToTopBtn.classList.toggle('show', window.scrollY > 600);
+  }, { passive: true });
 
   backToTopBtn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: scrollBehavior() });
   });
 }
 
-// ---------- Interactive Project Images (Event Delegation) ----------
+// ---------- Zoomable Images (case studies) ----------
 // The image is moved into the backdrop while expanded, so the backdrop can be
 // the scroll container. A position: fixed image cannot be panned, which left
 // wide screenshots unreadable on a phone.
-const imgBackdrop = document.createElement('div');
-imgBackdrop.className = 'img-backdrop';
-document.body.appendChild(imgBackdrop);
-
 const ZOOMABLE = '.eng-highlight__image, .project-showcase__gallery-item';
-let imgHome = null; // where to put the image back
-let scrollBeforeExpand = 0;
 
-function expandImage(img) {
-  if (imgHome) collapseImage();
+if (document.querySelector(ZOOMABLE)) {
+  const imgBackdrop = document.createElement('div');
+  imgBackdrop.className = 'img-backdrop';
+  document.body.appendChild(imgBackdrop);
 
-  // Lifting the image out collapses the figure it came from, which changes
-  // the document height. Remember where we were so closing does not land
-  // the reader somewhere else on the page.
-  scrollBeforeExpand = window.scrollY;
-  imgHome = { parent: img.parentNode, next: img.nextSibling };
+  let imgHome = null; // where to put the image back
+  let scrollBeforeExpand = 0;
 
-  // A wide capture needs to render bigger than the viewport to stay legible;
-  // a tall one (phone screenshot) already reads at full width.
-  const wide = img.naturalWidth >= img.naturalHeight * 1.2;
-  img.classList.add('zoomable-img', 'expanded', wide ? 'expanded--wide' : 'expanded--tall');
+  document.querySelectorAll(ZOOMABLE).forEach((img) => img.classList.add('zoomable-img'));
 
-  imgBackdrop.appendChild(img);
-  imgBackdrop.classList.add('is-open');
-  // Open at the top-left. Starting mid-scroll on a wide capture looks like
-  // the left has been cropped off, which is the whole thing being fixed here.
-  imgBackdrop.scrollTop = 0;
-  imgBackdrop.scrollLeft = 0;
-  document.body.style.overflow = 'hidden';
+  const collapseImage = () => {
+    const img = imgBackdrop.querySelector('img.expanded');
+    if (img) {
+      img.classList.remove('expanded', 'expanded--wide', 'expanded--tall');
+      if (imgHome) imgHome.parent.insertBefore(img, imgHome.next);
+    }
+    imgHome = null;
+    imgBackdrop.classList.remove('is-open');
+    document.body.style.overflow = '';
+    window.scrollTo({ top: scrollBeforeExpand, behavior: 'auto' });
+  };
+
+  const expandImage = (img) => {
+    if (imgHome) collapseImage();
+    scrollBeforeExpand = window.scrollY;
+    imgHome = { parent: img.parentNode, next: img.nextSibling };
+
+    // A wide capture needs to render bigger than the viewport to stay legible;
+    // a tall one (phone screenshot) already reads at full width.
+    const wide = img.naturalWidth >= img.naturalHeight * 1.2;
+    img.classList.add('expanded', wide ? 'expanded--wide' : 'expanded--tall');
+
+    imgBackdrop.appendChild(img);
+    imgBackdrop.classList.add('is-open');
+    imgBackdrop.scrollTop = 0;
+    imgBackdrop.scrollLeft = 0;
+    document.body.style.overflow = 'hidden';
+  };
+
+  document.addEventListener('click', (e) => {
+    if (!imgHome && e.target.matches(ZOOMABLE)) {
+      expandImage(e.target);
+    } else if (imgHome && (e.target === imgBackdrop || e.target.matches('img.expanded'))) {
+      collapseImage();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && imgHome) collapseImage();
+  });
 }
-
-function collapseImage() {
-  const img = imgBackdrop.querySelector('img.expanded');
-  if (img) {
-    img.classList.remove('expanded', 'expanded--wide', 'expanded--tall');
-    if (imgHome) imgHome.parent.insertBefore(img, imgHome.next);
-  }
-  imgHome = null;
-  imgBackdrop.classList.remove('is-open');
-  document.body.style.overflow = '';
-  window.scrollTo({ top: scrollBeforeExpand, behavior: 'auto' });
-}
-
-document.addEventListener('click', (e) => {
-  if (!imgHome && e.target.matches(ZOOMABLE)) {
-    expandImage(e.target);
-  } else if (imgHome && (e.target === imgBackdrop || e.target.matches('img.expanded'))) {
-    collapseImage();
-  }
-});
-
-// A full-screen overlay needs a keyboard way out.
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && imgHome) collapseImage();
-});
 
 // ---------- Metric Count-Up ----------
 // The authored value stays in the HTML, so with JS off (or reduced motion on)
@@ -294,7 +239,7 @@ if (metricEls.length && !prefersReducedMotion()) {
 
     const [, prefix, digits, suffix] = parts;
     const target = parseInt(digits.replace(/,/g, ''), 10);
-    if (!Number.isFinite(target) || target < 2) return; // nothing worth counting to
+    if (!Number.isFinite(target) || target < 2) return;
 
     const grouped = digits.includes(',');
     const duration = 900;
@@ -305,7 +250,7 @@ if (metricEls.length && !prefersReducedMotion()) {
       const value = Math.round(target * easeOut(progress));
       el.textContent = prefix + (grouped ? value.toLocaleString() : value) + suffix;
       if (progress < 1) requestAnimationFrame(tick);
-      else el.textContent = authored; // land exactly on the authored string
+      else el.textContent = authored;
     };
 
     requestAnimationFrame(tick);
@@ -341,7 +286,6 @@ if (document.querySelector('.project-showcase')) {
     bar.style.transform = `scaleX(${ratio})`;
   };
 
-  // rAF-throttled and passive, so scrolling a long case study stays cheap.
   const onScroll = () => {
     if (queued) return;
     queued = true;

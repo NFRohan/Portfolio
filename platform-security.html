@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platform &amp; Security Work | Nayeem Fardin</title>
+  <meta name="description"
+    content="How Nayeem Fardin works on platform engineering and cloud security: read-only AWS and GCP security audits, an LLMjacking incident traced to a leaked key, BigQuery cost forensics, a duplicated billing day, and a CRM go-live. Anonymised client work." />
+  <meta name="author" content="Nayeem Fardin" />
+  <meta name="keywords"
+    content="cloud security audit, AWS security audit, GCP security review, LLMjacking, Vertex AI incident, root cause analysis, BigQuery cost optimization, clustering, FinOps, billing anomaly, incident response, platform engineering, Nayeem Fardin" />
+  <link rel="canonical" href="https://nayeemfardin.vercel.app/platform-security.html" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="theme-color" content="#E9ECEF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://nayeemfardin.vercel.app/platform-security.html#article",
+        "headline": "Platform & Security Work — audits, incidents and cost forensics",
+        "description": "Anonymised write-up of platform engineering and cloud security work across AWS and Google Cloud: read-only security audits, an LLMjacking incident RCA, BigQuery cost forensics, a duplicated billing day, and a production CRM rollout.",
+        "url": "https://nayeemfardin.vercel.app/platform-security.html",
+        "mainEntityOfPage": "https://nayeemfardin.vercel.app/platform-security.html",
+        "image": "https://nayeemfardin.vercel.app/og-image.png",
+        "author": { "@id": "https://nayeemfardin.vercel.app/#person", "@type": "Person", "name": "Nayeem Fardin" },
+        "publisher": { "@id": "https://nayeemfardin.vercel.app/#person" },
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-14",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://nayeemfardin.vercel.app/#website" },
+        "about": ["Cloud Security", "Incident Response", "FinOps", "Platform Engineering"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nayeemfardin.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Platform & Security", "item": "https://nayeemfardin.vercel.app/#security" },
+          { "@type": "ListItem", "position": 3, "name": "Write-up" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <meta property="og:title" content="Platform &amp; Security Work | Nayeem Fardin" />
+  <meta property="og:description"
+    content="Read-only cloud security audits, an LLMjacking incident traced to a leaked key, query-cost forensics and a duplicated billing day. Anonymised client work." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://nayeemfardin.vercel.app/platform-security.html" />
+  <meta property="og:image" content="https://nayeemfardin.vercel.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Nayeem Fardin — Platform engineering, with a security habit." />
+  <meta property="og:site_name" content="Nayeem Fardin" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Platform &amp; Security Work | Nayeem Fardin" />
+  <meta name="twitter:description"
+    content="Read-only cloud security audits, an LLMjacking incident RCA, query-cost forensics and a duplicated billing day." />
+  <meta name="twitter:image" content="https://nayeemfardin.vercel.app/og-image.png" />
+
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/project-styles.css" />
+
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script>
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/" class="brand" aria-label="Nayeem Fardin, home">
+        <span class="brand__mark" aria-hidden="true">NF</span>
+        <span class="brand__name">nayeem.fardin</span>
+      </a>
+      <div class="site-nav__menu" id="siteMenu">
+        <ul class="site-nav__links">
+          <li><a class="navlink" href="/#security">← back</a></li>
+          <li><a class="navlink" href="/#about">about</a></li>
+          <li><a class="navlink" href="/#experience">experience</a></li>
+          <li><a class="navlink" href="/#contact">contact</a></li>
+        </ul>
+        <a class="btn header-cta" href="/resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+      </div>
+      <div class="site-nav__actions">
+        <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"
+          aria-expanded="false" aria-controls="siteMenu">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="square" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18"></path>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="square" aria-hidden="true">
+            <path d="M5 5l14 14M19 5L5 19"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="project-showcase" id="main">
+    <div class="container">
+
+      <a href="/#security" class="brutalist-back-btn"><span aria-hidden="true">←</span> back to home</a>
+
+      <header class="project-showcase__header">
+        <p class="case-eyebrow">day job / Intelligent Machines / Oct 2026 — now / anonymised</p>
+        <h1 class="project-showcase__title">Platform &amp; Security</h1>
+        <p class="project-showcase__subtitle">Since October 2026, most of my work at Intelligent Machines has been
+          platform engineering and cloud security for enterprise clients on AWS and Google Cloud. These are the five
+          pieces of that work I learned the most from: how each one was approached, what turned up, and what I would
+          do the same way again.</p>
+
+        <div class="case-callout">
+          <strong>Why there are no names here</strong>
+          This is client work. Client names, account and project identifiers, IP addresses, key IDs and any weakness
+          that is still open have been left out on purpose. What remains is the method, the reasoning and the
+          lessons, which are the parts that transfer.
+        </div>
+
+        <div class="case-metric-grid">
+          <div class="case-metric">
+            <span class="case-metric__value">40</span>
+            <span class="case-metric__label">audit findings across AWS and Google Cloud</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric__value">1,637</span>
+            <span class="case-metric__label">benchmark checks behind the AWS report</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric__value">~75%</span>
+            <span class="case-metric__label">of a warehouse's query spend traced to one lookup</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric__value">0</span>
+            <span class="case-metric__label">configuration changes made while auditing</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="project-showcase__content">
+        <article class="project-showcase__body">
+
+          <h2 id="audits">Read-only security audits</h2>
+          <p class="case-lede">A client asked for a list of security weaknesses in a production estate that had grown
+            across both AWS and Google Cloud. I audit it from a read-only identity, and on Google Cloud in monthly
+            rounds, starting with a console review in October and moving to scripted collection after that.</p>
+
+          <h3>Safety came first</h3>
+          <p>Nothing in production was allowed to notice the audit. That set the rules before the first API call:</p>
+          <ul>
+            <li>Credentials carried only read-only managed policies (on AWS, <code>ViewOnlyAccess</code> and
+              <code>SecurityAudit</code>; on Google Cloud, Viewer). No write action was attempted.</li>
+            <li>No connection was made to any workload: no databases, brokers, admin UIs or bucket objects. Exposure
+              was established from configuration and IAM alone.</li>
+            <li>No application data, secret values or environment variables were read. Test credentials found in
+              configuration were counted, not recorded.</li>
+            <li>API calls were paced at three to four a second, and the collectors stopped on the first throttling
+              response.</li>
+          </ul>
+
+          <h3>The benchmark corroborates; it does not write the report</h3>
+          <p>On AWS I ran <strong>Prowler</strong> against <strong>CIS AWS Foundations 5.0</strong> and <strong>AWS
+              Foundational Security Best Practices</strong>: 1,637 checks across the two regions that held resources,
+            plus an inventory sweep of the other fifteen. Prowler reports one result per resource, so a single
+            missing setting on 89 container repositories becomes 89 failures. Hundreds of failed results came from
+            fewer than a hundred distinct checks.</p>
+          <p>The report consolidates those by <strong>root cause and remediation owner</strong> into 22 findings, and
+            adds what a benchmark cannot see: 90 days of activity history, usage metrics showing whether an exposed
+            database is actually in use, cross-account grants, and which workloads share an account. Every failed
+            check is either assigned to a finding or explicitly marked as not reported, with a reason. The build
+            script that generates the report refuses to run if any check is left unassigned, and every table in it is
+            generated from the retained evidence.</p>
+
+          <h3>Rate by reachability, not by how it sounds</h3>
+          <p>The first Google Cloud draft started from an AI-assisted pass, and correcting it was a large part of the
+            work. It rated firewall rules with nothing behind them as Critical, flagged our own team as an external
+            vendor, and tied a finding to an incident it had nothing to do with. I gave every finding a type before a
+            severity:</p>
+          <div class="decision-grid">
+            <div class="decision-card">
+              <h3>Exposure</h3>
+              <p>Reachable now, by someone it shouldn't be.</p>
+            </div>
+            <div class="decision-card">
+              <h3>Weakness</h3>
+              <p>Not exploitable alone, but it widens what a mistake can do.</p>
+            </div>
+            <div class="decision-card">
+              <h3>Latent</h3>
+              <p>Dangerous configuration with nothing currently behind it.</p>
+            </div>
+            <div class="decision-card">
+              <h3>Hygiene</h3>
+              <p>Leftovers that make the estate harder to reason about.</p>
+            </div>
+            <div class="decision-card">
+              <h3>Unverified</h3>
+              <p>Plausible from configuration, but not provable with read-only access.</p>
+            </div>
+          </div>
+          <p>Findings were re-rated once the application team explained how the app actually used each service, so
+            the report does not ask anyone to fix something that cannot be reached. Each one carries evidence, a
+            recommended fix with production-safety notes, and a way to verify the fix afterwards.</p>
+
+          <div class="case-callout">
+            <strong>Why audit more than once</strong>
+            A single audit is a snapshot. Running them in rounds turns it into a trend: the December round re-checked
+            every October finding against its current state, then went looking for what had emerged since,
+            including a project that had not been in scope before. Each round shows what is getting fixed, what is
+            drifting and what is new, and every finding in the register carries an owner and a target date, so the
+            next round has something concrete to check against.
+          </div>
+
+          <h2 id="llmjacking">An AI bill with no AI</h2>
+          <p class="case-lede">A cloud project that never used AI models was billed for a day and a half of them. The
+            first root-cause analysis blamed an internal service account, without log evidence. I was asked to look
+            again.</p>
+          <ol class="timeline-list">
+            <li><strong>Attribution.</strong> Cloud Monitoring's request count, broken down by credential, traced 100%
+              of the model calls to one service account, not the one the first RCA named. That account had a different
+              ID, no calls and no project roles.</li>
+            <li><strong>The giveaway.</strong> The Admin Activity audit log held a single denied call: an attempt to
+              raise quotas, naming the exact key, the caller's IP and a <code>python-requests</code> user agent. The
+              key had been created in 2019 and never rotated.</li>
+            <li><strong>Attack profile.</strong> Automated generate-content calls fanned out across six regions to
+              stay under rate limits, producing a steady stream of 429s. It stopped only when the API was disabled.
+              This is <strong>LLMjacking</strong>: stolen credentials used to run someone else's models on your
+              bill.</li>
+            <li><strong>Permission path.</strong> Policy Troubleshooter showed the key's basic Viewer role was enough:
+              Viewer includes model prediction. An identity everyone thought of as read-only could run AI models
+              anywhere in the project.</li>
+            <li><strong>Scope.</strong> Everything the key and the attacker's IP range had touched was swept,
+              including the data warehouse. Nothing but the model calls and the one denied call. Two unexplained
+              identities that turned up were resolved to a colleague's notebook and a build pipeline.</li>
+          </ol>
+          <p>The corrected RCA went out as a second version with the full investigation log behind it, including the
+            dead ends: who created the key in 2019 is unrecoverable, because it is older than the 400-day audit-log
+            retention and logs were never exported.</p>
+          <div class="eng-highlight">
+            <p class="eng-highlight__title">What I took from it</p>
+            <p><span class="eng-highlight__fix">Lesson</span> A long-lived key is a liability whatever role it has.
+              "Read-only" roles in Google Cloud are broader than they sound, and the only way to know is to check the
+              permission, not the role name.</p>
+            <p><span class="eng-highlight__fix">Lesson</span> An RCA without evidence is a guess with a header. The
+              metrics and logs that settled this one were available the whole time.</p>
+          </div>
+
+          <h2 id="bigquery">Query-cost forensics</h2>
+          <p class="case-lede">Nobody asked for this one. I wanted to know why a data warehouse cost what it did, and
+            the billing breakdown made the question sharper: almost all of the cost was query processing, and storage
+            was a rounding error. A dataset of about a terabyte was being re-read roughly 170 times a week.</p>
+          <p><code>INFORMATION_SCHEMA.JOBS</code> ranked the queries by bytes scanned. One dominated: a single-record
+            history lookup, run around <strong>50,000 times a week</strong>, that scanned about 2.5 GB each time. It was
+            roughly <strong>three quarters of all query spend</strong>. The table was partitioned by date but not
+            clustered, so every lookup for one record read six months of data to find it.</p>
+          <div class="eng-highlight">
+            <p class="eng-highlight__title">The fix that needs no code change</p>
+            <p><span class="eng-highlight__fix">Proposed</span> Cluster the table on the lookup key. The application's
+              queries stay exactly as they are and simply scan far less, an estimated <strong>~$3,000 a month</strong>
+              saved.</p>
+          </div>
+          <p>Digging turned up something worse than cost. Two external servers were hitting per-table write quotas,
+            and over a week about a third of one table's load jobs and four fifths of another's had failed, thousands
+            of writes a day that were probably lost unless the clients retried. The findings note went to my senior
+            with all eight queries, so anyone can reproduce every number.</p>
+
+          <h2 id="billing">The duplicated billing day</h2>
+          <p class="case-lede">One client buys AWS through a reseller, which means no Cost Explorer: the reseller's
+            console and its daily export are the only view of the bill. During routine single-day comparisons, one
+            day came out at about double on two separate accounts.</p>
+          <p>Double is a claim, so I tried to prove it was duplication rather than real usage:</p>
+          <ul>
+            <li><strong>Physical limits.</strong> EKS showed 94 cluster-hours for the day. Two clusters running for 24
+              hours make 48.</li>
+            <li><strong>A control group.</strong> Every service billed by the hour came out at about 2.1×. A service
+              billed per image did not double, so this was not extra traffic.</li>
+            <li><strong>The export itself.</strong> Two consecutive blocks of rows carried the same date, each the size
+              of a normal day, with several lines matching exactly.</li>
+            <li><strong>Ruling out my own error.</strong> A fresh export and the reseller's own daily chart gave the
+              same total, and the monthly running total included the duplicate, so it would reach the invoice.</li>
+          </ul>
+          <p>The report asked the reseller to verify the day against AWS's own records, credit the duplicate, confirm
+            the following day was complete, and check other dates and customers.</p>
+          <div class="eng-highlight">
+            <p class="eng-highlight__title">What I took from it</p>
+            <p><span class="eng-highlight__fix">Lesson</span> Physical limits are the best sanity check on billing
+              data, and services billed per unit make a natural control for services billed per hour. When a reseller
+              removes visibility, you have to build your own verification.</p>
+          </div>
+
+          <h2 id="rollout">Acting lead on a CRM go-live</h2>
+          <p class="case-lede">Not security, but the same muscles. On day two of a CRM go-live across six branches and
+            about 200 users, my senior was away, and I acted as rollout lead alongside my manager.</p>
+          <p>Two issues landed together in the support group at 17:38. One branch user could not log in, which the
+            client's own admin fixed through role settings, so no code change. The other was serious: invoices
+            imported during migration were locked against edits, but many had been created just before cutover and
+            still needed payments recorded. Payments were blocked at several branches.</p>
+          <p>I built the unlock, kept the change to the lock alone, re-tested that role-based access still enforced,
+            and promoted it through SIT and UAT to production, testing at each stage rather than skipping one for
+            speed. It was deploying within about an hour. The next day, on site, I rescoped it: imported invoices are
+            editable only while they have dues outstanding, and settled ones stay locked.</p>
+          <p>The same visit found a requirement nobody had written down. Branch staff park unidentified incoming
+            payments in a suspense account until they know who sent them, and the system had no way to do that. I
+            co-ran training for about twenty staff, stayed on as the floor contact afterwards, and had the client put
+            every request into one official email so scope was on record.</p>
+          <div class="eng-highlight">
+            <p class="eng-highlight__title">What I took from it</p>
+            <p><span class="eng-highlight__fix">Lesson</span> A migration cutover needs a grace window for records
+              that are still in flight. Locking everything at import blocks live work.</p>
+            <p><span class="eng-highlight__fix">Lesson</span> Branch staff know workflows that management doesn't.
+              Many reported "bugs" were really approval-state confusion, which clearer status in the UI would
+              prevent.</p>
+          </div>
+
+          <h2 id="patterns">The patterns underneath</h2>
+          <ul>
+            <li><strong>Long-lived keys are the common thread.</strong> The incident key was seven years old, and the
+              audits found the same pattern again and again, often in active use from outside the cloud.</li>
+            <li><strong>Evidence before conclusions.</strong> Every report here can be reproduced from the queries, logs
+              or exports it cites.</li>
+            <li><strong>Say what wasn't checked.</strong> Each deliverable has a limitations section: what read-only
+              access could not see, and what is left for the client to verify.</li>
+            <li><strong>Cost and security are the same investigation.</strong> The LLMjacking case started as a bill.
+              The query-cost work surfaced lost writes and stale keys.</li>
+          </ul>
+
+        </article>
+
+        <aside class="project-sidebar">
+          <div class="project-sidebar__section">
+            <div class="project-sidebar__heading">Role</div>
+            <p class="project-sidebar__value">Junior Software Engineer, Intelligent Machines</p>
+          </div>
+          <div class="project-sidebar__section">
+            <div class="project-sidebar__heading">On this page</div>
+            <ul>
+              <li><a href="#audits">Read-only security audits</a></li>
+              <li><a href="#llmjacking">An AI bill with no AI</a></li>
+              <li><a href="#bigquery">Query-cost forensics</a></li>
+              <li><a href="#billing">The duplicated billing day</a></li>
+              <li><a href="#rollout">Acting lead on a CRM go-live</a></li>
+              <li><a href="#patterns">The patterns underneath</a></li>
+            </ul>
+          </div>
+          <div class="project-sidebar__section">
+            <div class="project-sidebar__heading">Clouds</div>
+            <div class="skill-group__badges">
+              <span class="tech-tag">AWS</span>
+              <span class="tech-tag">Google Cloud</span>
+              <span class="tech-tag">Firebase</span>
+              <span class="tech-tag">BigQuery</span>
+              <span class="tech-tag">EKS</span>
+            </div>
+          </div>
+          <div class="project-sidebar__section">
+            <div class="project-sidebar__heading">Tools</div>
+            <div class="skill-group__badges">
+              <span class="tech-tag">Prowler</span>
+              <span class="tech-tag">AWS CLI</span>
+              <span class="tech-tag">boto3</span>
+              <span class="tech-tag">gcloud</span>
+              <span class="tech-tag">Cloud Monitoring</span>
+              <span class="tech-tag">Logs Explorer</span>
+              <span class="tech-tag">Policy Troubleshooter</span>
+              <span class="tech-tag">INFORMATION_SCHEMA</span>
+            </div>
+          </div>
+          <div class="project-sidebar__section">
+            <div class="project-sidebar__heading">Benchmarks</div>
+            <ul>
+              <li>CIS AWS Foundations 5.0</li>
+              <li>AWS Foundational Security Best Practices</li>
+            </ul>
+          </div>
+          <div class="project-sidebar__section">
+            <div class="project-sidebar__heading">Left out on purpose</div>
+            <ul>
+              <li>Client and project names</li>
+              <li>Account IDs, IPs, key IDs</li>
+              <li>Anything still unremediated</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <nav class="case-next" aria-label="More">
+    <a href="/#security">
+      <span class="case-next__kicker">← BACK</span>
+      <span class="case-next__title">Home</span>
+    </a>
+    <a href="/#work" class="case-next__fwd">
+      <span class="case-next__kicker">THINGS I BUILT →</span>
+      <span class="case-next__title">Selected work</span>
+    </a>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>&copy; 2026 Nayeem Fardin</p>
+      <p>built with biriyani &amp; caffeine · uptime: so far so good</p>
+    </div>
+  </footer>
+
+  <button type="button" id="backToTopBtn" class="icon-btn back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"
+      aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"></path>
+    </svg>
+  </button>
+
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>

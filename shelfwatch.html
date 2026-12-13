@@ -12,8 +12,8 @@
         content="ShelfWatch, retail inventory, object detection, YOLO, computer vision, AWS EKS, Kubernetes, Nayeem Fardin" />
     <link rel="canonical" href="https://nayeemfardin.vercel.app/shelfwatch.html" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <meta name="theme-color" content="#FFE156" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1A1A1A" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#E9ECEF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)" />
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -67,7 +67,7 @@
                         "@type": "ListItem",
                         "position": 2,
                         "name": "Projects",
-                        "item": "https://nayeemfardin.vercel.app/#projects"
+                        "item": "https://nayeemfardin.vercel.app/#work"
                     },
                     {
                         "@type": "ListItem",
@@ -124,7 +124,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
         rel="stylesheet" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -147,38 +147,55 @@
 <body>
 
     <!-- ===== NAV ===== -->
-    <nav class="nav" id="nav">
-        <a href="/index.html" class="nav__logo">NF<span class="accent">.</span></a>
-        <div class="nav__links">
-            <a href="/index.html#about">About</a>
-            <a href="/index.html#projects">Projects</a>
-            <a href="/index.html#experience">Experience</a>
-            <a href="/index.html#contact">Contact</a>
-        </div>
-        <div class="nav__actions">
-            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-                <span class="theme-toggle__icon theme-toggle__icon--sun">☀️</span>
-                <span class="theme-toggle__icon theme-toggle__icon--moon">🌙</span>
-            </button>
-            <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/" class="brand" aria-label="Nayeem Fardin, home">
+        <span class="brand__mark" aria-hidden="true">NF</span>
+        <span class="brand__name">nayeem.fardin</span>
+      </a>
+      <div class="site-nav__menu" id="siteMenu">
+        <ul class="site-nav__links">
+          <li><a class="navlink" href="/#work">← all work</a></li>
+          <li><a class="navlink" href="/#about">about</a></li>
+          <li><a class="navlink" href="/#experience">experience</a></li>
+          <li><a class="navlink" href="/#contact">contact</a></li>
+        </ul>
+        <a class="btn header-cta" href="https://github.com/NFRohan/ShelfWatch" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div class="site-nav__actions">
+        <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"
+          aria-expanded="false" aria-controls="siteMenu">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="square" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18"></path>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="square" aria-hidden="true">
+            <path d="M5 5l14 14M19 5L5 19"></path>
+          </svg>
+        </button>
+      </div>
     </nav>
+  </header>
 
-    <!-- ===== MOBILE MENU ===== -->
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="/index.html#about">About</a>
-        <a href="/index.html#projects">Projects</a>
-        <a href="/index.html#experience">Experience</a>
-        <a href="/index.html#contact">Contact</a>
-    </div>
-
-    <main class="project-showcase">
+    <main class="project-showcase" id="main">
         <div class="container">
 
-            <a href="/index.html#projects" class="brutalist-back-btn">
-                <span>&#8592;</span> Back to Projects
+            <a href="/#work" class="brutalist-back-btn">
+                <span aria-hidden="true">←</span> all work
             </a>
 
             <header class="project-showcase__header">
@@ -336,7 +353,7 @@ flowchart TB
 
                     <div class="project-sidebar__section">
                         <div class="project-sidebar__heading">Engineering Focus</div>
-                        <p style="margin:0; font-family:var(--font-primary); font-size:1rem; font-weight:500;">
+                        <p class="project-sidebar__value">
                             Cloud Infrastructure & MLOps</p>
                     </div>
 
@@ -369,22 +386,31 @@ flowchart TB
         </div>
     </main>
 
-    <!-- ===== FOOTER ===== -->
-    <footer class="footer">
-        <div class="container footer__inner">
-            <p>Built with Biriyani & Caffeine.</p>
-            <p>&copy; 2026 Nayeem Fardin</p>
-        </div>
-    </footer>
+  <nav class="case-next" aria-label="More case studies">
+    <a href="/#work">
+      <span class="case-next__kicker">← BACK</span>
+      <span class="case-next__title">All work</span>
+    </a>
+    <a href="/deliverylens.html" class="case-next__fwd">
+      <span class="case-next__kicker">NEXT CASE STUDY →</span>
+      <span class="case-next__title">DeliveryLens</span>
+    </a>
+  </nav>
 
-    <!-- Back to Top Button -->
-    <button id="backToTopBtn" class="back-to-top" aria-label="Back to Top">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter">
-            <line x1="12" y1="19" x2="12" y2="5"></line>
-            <polyline points="5 12 12 5 19 12"></polyline>
-        </svg>
-    </button>
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>&copy; 2026 Nayeem Fardin</p>
+      <p>built with biriyani &amp; caffeine · uptime: so far so good</p>
+    </div>
+  </footer>
+
+    <button type="button" id="backToTopBtn" class="icon-btn back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"
+      aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"></path>
+    </svg>
+  </button>
 
     <script type="module" src="/main.js"></script>
     <script type="module">
@@ -394,11 +420,11 @@ flowchart TB
             theme: 'base',
             themeVariables: {
                 primaryColor: '#ffffff',
-                primaryTextColor: '#1a1a1a',
-                primaryBorderColor: '#1a1a1a',
-                lineColor: '#1a1a1a',
-                secondaryColor: '#ffe156',
-                tertiaryColor: '#fafafa',
+                primaryTextColor: '#121212',
+                primaryBorderColor: '#121212',
+                lineColor: '#121212',
+                secondaryColor: '#C5F04A',
+                tertiaryColor: '#F4F9E2',
                 fontFamily: '"Space Grotesk", sans-serif'
             }
         });

@@ -1,6 +1,6 @@
 # Nayeem Fardin
 
-> AI-Native Systems Engineer. Junior Software Engineer at Intelligent Machines and Computer Science & Engineering graduate of Islamic University of Technology (IUT), Bangladesh, class of 2026. Builds computer-vision, RAG, and LLM systems on production-grade backend foundations, with a focus on async queues, observability, resilient failure modes, and cost-conscious architecture.
+> Platform engineer with a security habit. Junior Software Engineer at Intelligent Machines and Computer Science & Engineering graduate of Islamic University of Technology (IUT), Bangladesh, class of 2026. Works on platform engineering and cloud security across AWS and Google Cloud: read-only security audits of production accounts, incident response and root-cause analysis, cloud cost and billing forensics, and production rollouts. Previously built computer-vision, RAG, and LLM systems on production-grade backends, and still does.
 
 - **Site:** https://nayeemfardin.vercel.app/
 - **Email:** nayeemfardin00@gmail.com
@@ -13,30 +13,42 @@
 
 ## What I want to work on
 
-AI infrastructure, backend, and platform work. Particular interest in inference serving and the queues around it, retrieval systems that have to be right rather than plausible, observability, distributed systems where correctness under failure is the requirement, developer platforms, and cost-aware infrastructure.
+Platform and cloud security engineering: identity and credential hygiene, audit logging and detection that can actually answer "what happened", incident response, cloud cost that can be explained line by line, and the infrastructure that makes AI features dependable rather than someone else's free compute.
+
+## Platform and security work (client work, anonymised)
+
+Full write-up: [Platform & Security](https://nayeemfardin.vercel.app/platform-security.html). Client names, account identifiers and vulnerability details are deliberately omitted.
+
+- **Cloud security audits (AWS + Google Cloud).** Read-only configuration and activity audits of a production estate split across both clouds: 40 findings across the two reports, 17 AWS regions swept, Prowler (CIS AWS Foundations 5.0 and AWS Foundational Security Best Practices, 1,637 checks) used to corroborate a manual review. Benchmark failures are consolidated by root cause and remediation owner, every failed check is assigned to a finding or explicitly excluded with a reason, and the report is generated from the retained evidence. Safety controls: read-only managed policies only, no connections to workload endpoints, no application data or secret values read, API calls paced at 3–4 per second.
+- **LLMjacking incident and RCA (Google Cloud).** Unexplained AI-model spend in a project with no AI usage. Request metrics by credential traced 100% of calls to one service account; a denied quota-change attempt in the Admin Activity audit log named the exact key (created in 2019, never rotated), the caller IP and a python-requests user agent. Calls fanned out across six regions to evade rate limits. Root cause: a leaked long-lived key, plus the fact that the basic Viewer role grants model prediction, so "read-only" identities could run AI models. Rewrote an earlier RCA that had blamed the wrong account, and swept all other credentials for attacker activity.
+- **BigQuery cost forensics (self-initiated).** About three quarters of query spend came from one single-record lookup run ~50,000 times a week against a table partitioned by date but not clustered; clustering on the lookup key needs no application change, estimated saving ~$3,000/month. The same investigation surfaced load jobs failing against per-table quotas (silent data loss risk) and long-lived keys used from outside the cloud.
+- **Duplicated billing day (AWS via a reseller).** With no Cost Explorer access, built independent verification from billing exports: one day billed at ~2× on two accounts, proven by physical limits (94 EKS cluster-hours where 48 is the maximum), every hourly service at ~2.1× while per-image services stayed flat, and matching re-exports.
+- **Production rollout.** Acting rollout lead for a ~200-user, six-branch CRM go-live: triaged config vs code issues, shipped a payment-blocking hotfix through SIT and UAT in about an hour, then rescoped it the next day.
 
 ## Currently
 
-Operating rather than only building: a two-machine [homelab](https://nayeemfardin.vercel.app/homelab.html) running 19 rootless podman containers as systemd Quadlets, with split-horizon DNS, digest-pinned images, SELinux enforcing, an incident log with postmortems, and a weekly job that restores a random sample of the offsite backup and checksums it. Working toward platform and reliability engineering — deeper Kubernetes, and the distributed-systems fundamentals behind consensus, backpressure, and failure detection.
+Cloud security properly: the IAM and audit-log models of AWS and Google Cloud, Firebase security rules and App Check, organisation-level guardrails, and rating findings by reachability rather than by how alarming they sound. Operating rather than only building: a two-machine [homelab](https://nayeemfardin.vercel.app/homelab.html) running 19 rootless podman containers as systemd Quadlets, with split-horizon DNS, digest-pinned images, SELinux enforcing, an incident log with postmortems, and a weekly job that restores a random sample of the offsite backup and checksums it. Also deeper Kubernetes, and the distributed-systems fundamentals behind consensus, backpressure, and failure detection.
 
 ## Focus areas
 
-Shipping AI features with real engineering rigor: computer vision, retrieval-augmented generation, and LLM pipelines built on async processing queues, Kubernetes workloads on AWS, infrastructure as code with Terraform, and instrumentation with Prometheus, Grafana, and OpenTelemetry.
+Platform engineering and cloud security on AWS and Google Cloud: security auditing, IAM, audit logging and detection, incident response, and cost forensics. On the build side, shipping AI features with real engineering rigor: computer vision, retrieval-augmented generation, and LLM pipelines built on async processing queues, Kubernetes workloads on AWS, infrastructure as code with Terraform, and instrumentation with Prometheus, Grafana, and OpenTelemetry.
 
 ## Tech stack
 
-- **Languages:** Python, Go, Dart, Kotlin, JavaScript, C++, Java
+- **Cloud security:** IAM, CloudTrail, Google Cloud audit logs, Prowler, CIS benchmarks, Security Command Center, Firebase security rules, Policy Troubleshooter
+- **Observability & cost:** Grafana, Prometheus, Loki, Cloud Monitoring, BigQuery INFORMATION_SCHEMA, billing exports
+- **Languages:** Python, Go, SQL, Rust, Dart, Kotlin, JavaScript, C++, Java
 - **Web & API:** React, Node, Express, FastAPI
 - **Mobile:** Flutter, Android
 - **AI & ML:** LangChain, PyTorch, RAG, YOLO, ONNX Runtime, OpenAI
-- **Cloud & Ops:** AWS, Docker, Podman, Kubernetes, Terraform, Linux, Git
+- **Cloud & Ops:** AWS, Google Cloud, Docker, Podman, Kubernetes, Terraform, Linux, Git
 - **Self-hosted ops:** systemd Quadlets, SELinux, CoreDNS, Caddy, Tailscale, rclone
 - **Systems & Tools:** Kafka, RabbitMQ, Celery, Grafana, ArgoCD, Helm
 - **Databases:** PostgreSQL, Redis, InfluxDB, Pinecone, MongoDB
 
 ## Experience
 
-- **Junior Software Engineer — Intelligent Machines** (October 2026 – present). Promoted from the internship below to a full-time role building and scaling AI-first enterprise products, across frontend, backend, database and API development, plus cloud infrastructure and DevOps on AWS and GCP.
+- **Junior Software Engineer — Intelligent Machines** (October 2026 – present). Promoted from the internship below. Platform engineering and cloud security across AWS and Google Cloud for enterprise clients — security audits, incident response and RCAs, cost investigations — alongside full-stack delivery. Acting rollout lead for a ~200-user, six-branch CRM go-live.
 - **AI Native Engineering Intern — Intelligent Machines** (June 2026 – September 2026, completed). Built production-grade AI-native systems across computer vision, document intelligence, and enterprise integration pipelines for trade marketing and distribution platforms. Intelligent Machines ships 59 production systems across 16 enterprise clients in 6 countries, including Unilever, bKash, and Banglalink.
 - **CyberSecurity Intern — Backdoor Private Limited** (October 2025). Digital forensics recovery of deleted artifacts with FTK Imager and Autopsy; security assessments of Android apps with MobSF and web platforms with Burp Suite and SQLMap.
 
