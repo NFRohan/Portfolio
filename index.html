@@ -474,14 +474,7 @@
     content="Platform engineer focused on cloud security and production reliability: AWS and GCP audits, incident root-cause analysis, cloud spend investigations, and dependable backends for AI systems." />
   <meta name="twitter:image" content="https://nayeemfardin.dev/og-image.png" />
   <meta name="twitter:image:alt" content="Nayeem Fardin — Platform Engineer &amp; Cloud Security" />
-  <!-- Theme before first paint, so the page never flashes the wrong palette -->
-  <script>
-    (function () {
-      const saved = localStorage.getItem('theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', saved);
-      document.documentElement.classList.add('js');
-    })();
-  </script>
+  <script src="/head.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -494,16 +487,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/style.css" />
 
-  <!-- Vercel Web Analytics -->
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
   <script defer src="/_vercel/insights/script.js"></script>
 
-  <!-- Vercel Speed Insights -->
-  <script>
-    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-  </script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 

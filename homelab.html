@@ -121,13 +121,7 @@
 
     <!-- Fonts -->
     <!-- Prevent FOUC (Flash of Unstyled Content) -->
-    <script>
-        (function () {
-            const saved = localStorage.getItem('theme') || 'dark';
-            document.documentElement.setAttribute('data-theme', saved);
-            document.documentElement.classList.add('js');
-        })();
-    </script>
+    <script src="/head.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -141,16 +135,8 @@
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/project-styles.css" />
 
-    <!-- Vercel Web Analytics -->
-    <script>
-        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
     <script defer src="/_vercel/insights/script.js"></script>
 
-    <!-- Vercel Speed Insights -->
-    <script>
-        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-    </script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 

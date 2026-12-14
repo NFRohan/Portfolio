@@ -223,6 +223,66 @@ if (document.querySelector(ZOOMABLE)) {
   });
 }
 
+// ---------- Mermaid diagrams (case studies) ----------
+// Loaded on demand from jsDelivr, only on pages that have a diagram. Lives
+// here rather than inline so the CSP can forbid inline scripts; the CSP
+// allows only the mermaid@10 path on the CDN, not the whole CDN.
+const MERMAID_URL = 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+if (document.querySelector('.mermaid')) {
+  import(/* @vite-ignore */ MERMAID_URL)
+    .then(({ default: mermaid }) => {
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          primaryColor: '#ffffff',
+          primaryTextColor: '#121212',
+          primaryBorderColor: '#121212',
+          lineColor: '#121212',
+          secondaryColor: '#C5F04A',
+          tertiaryColor: '#F4F9E2',
+          fontFamily: '"Space Grotesk", sans-serif',
+        },
+      });
+      return mermaid.run({ querySelector: '.mermaid' });
+    })
+    .catch((err) => console.error('Mermaid failed to load', err));
+
+  // Click a diagram to expand it full-screen; click the backdrop, the diagram
+  // again, or press Escape to close.
+  const backdrop = document.createElement('div');
+  backdrop.className = 'img-backdrop mermaid-backdrop';
+  document.body.appendChild(backdrop);
+
+  const closeDiagram = () => {
+    const open = document.querySelector('.mermaid.expanded');
+    if (open) open.classList.remove('expanded');
+    backdrop.classList.remove('is-open');
+    document.body.style.overflow = '';
+  };
+
+  document.addEventListener('click', (e) => {
+    if (e.target === backdrop) {
+      closeDiagram();
+      return;
+    }
+    const diagram = e.target.closest('.mermaid');
+    if (!diagram) return;
+    if (diagram.classList.contains('expanded')) {
+      closeDiagram();
+    } else {
+      diagram.classList.add('expanded');
+      backdrop.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.querySelector('.mermaid.expanded')) closeDiagram();
+  });
+}
+
 // ---------- Metric Count-Up ----------
 // The authored value stays in the HTML, so with JS off (or reduced motion on)
 // the correct figure is already on screen and nothing here needs to run.

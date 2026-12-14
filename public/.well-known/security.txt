@@ -1,0 +1,8 @@
+Contact: mailto:nayeemfardin00@gmail.com
+Expires: 2027-12-14T00:00:00.000Z
+Preferred-Languages: en, bn
+Canonical: https://nayeemfardin.dev/.well-known/security.txt
+
+# This is a static portfolio with no logins, forms or user data. If you
+# still find something (a misconfigured header, an exposed file), I'd like
+# to hear about it. Please don't test anything other than this site.
