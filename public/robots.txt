@@ -1,4 +1,4 @@
-# https://nayeemfardin.vercel.app/robots.txt
+# https://nayeemfardin.dev/robots.txt
 
 # ----- Search engines -----
 User-agent: *
@@ -61,4 +61,4 @@ Allow: /
 User-agent: YouBot
 Allow: /
 
-Sitemap: https://nayeemfardin.vercel.app/sitemap.xml
+Sitemap: https://nayeemfardin.dev/sitemap.xml

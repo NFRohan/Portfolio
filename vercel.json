@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "nayeemfardin.vercel.app" }],
+      "destination": "https://nayeemfardin.dev/$1",
+      "statusCode": 301
+    }
+  ]
+}

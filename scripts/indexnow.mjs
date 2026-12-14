@@ -12,7 +12,7 @@
  *   npm run indexnow                          # every URL in the sitemap
  *   npm run indexnow -- deskemy.html          # only these (paths or full URLs)
  *
- * For the homepage pass the full URL, https://nayeemfardin.vercel.app/ — in
+ * For the homepage pass the full URL, https://nayeemfardin.dev/ — in
  * Git Bash a bare "/" is rewritten to a Windows path before Node sees it.
  *
  * IndexNow is meant for URLs that changed, so prefer passing just those.
@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const KEY = '05e377ea35b913f54e33c9be1fa285ad';
-const HOST = 'nayeemfardin.vercel.app';
+const HOST = 'nayeemfardin.dev';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
