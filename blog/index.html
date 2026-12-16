@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog | Nayeem Fardin</title>
+  <meta name="description"
+    content="The blog of Nayeem Fardin on platform engineering and cloud security: AWS and Google Cloud IAM, security audits, incident response, and using AI safely around production infrastructure." />
+  <meta name="author" content="Nayeem Fardin" />
+  <meta name="keywords"
+    content="cloud security blog, platform engineering, GCP IAM, AWS security, AI security, Nayeem Fardin" />
+  <link rel="canonical" href="https://nayeemfardin.dev/blog/" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="theme-color" content="#E9ECEF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Blog",
+      "@id": "https://nayeemfardin.dev/blog/#blog",
+      "name": "Nayeem Fardin: blog",
+      "description": "The blog of Nayeem Fardin on platform engineering and cloud security: AWS and Google Cloud IAM, security audits, incident response, and using AI safely around production infrastructure.",
+      "url": "https://nayeemfardin.dev/blog/",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://nayeemfardin.dev/#person",
+        "@type": "Person",
+        "name": "Nayeem Fardin",
+        "url": "https://nayeemfardin.dev/"
+      },
+      "isPartOf": {
+        "@id": "https://nayeemfardin.dev/#website"
+      },
+      "blogPost": [
+        {
+          "@id": "https://nayeemfardin.dev/blog/keep-credentials-away-from-the-llm.html#article"
+        },
+        {
+          "@id": "https://nayeemfardin.dev/blog/gcp-viewer-reads-function-source.html#article"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nayeemfardin.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <meta property="og:title" content="Blog" />
+  <meta property="og:description"
+    content="Notes on platform engineering and cloud security: IAM, audits, incidents, and AI around production infrastructure." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nayeemfardin.dev/blog/" />
+  <meta property="og:image" content="https://nayeemfardin.dev/og-image.png" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1260" />
+  <meta property="og:image:alt" content="Blog" />
+  <meta property="og:site_name" content="Nayeem Fardin" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Blog" />
+  <meta name="twitter:description"
+    content="Notes on platform engineering and cloud security: IAM, audits, incidents, and AI around production infrastructure." />
+  <meta name="twitter:image" content="https://nayeemfardin.dev/og-image.png" />
+
+  <script src="/head.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="Nayeem Fardin: blog" href="/feed.xml" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/project-styles.css" />
+
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/" class="brand" aria-label="Nayeem Fardin, home">
+        <span class="brand__mark" aria-hidden="true">NF</span>
+        <span class="brand__name">nayeem.fardin</span>
+      </a>
+      <div class="site-nav__menu" id="siteMenu">
+        <ul class="site-nav__links">
+          <li><a class="navlink" href="/">← home</a></li>
+          <li><a class="navlink" href="/blog/">blog</a></li>
+          <li><a class="navlink" href="/platform-security.html">security</a></li>
+          <li><a class="navlink" href="/#work">work</a></li>
+          <li><a class="navlink" href="/#contact">contact</a></li>
+        </ul>
+        <a class="btn header-cta" href="/resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+      </div>
+      <div class="site-nav__actions">
+        <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"
+          aria-expanded="false" aria-controls="siteMenu">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="square" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18"></path>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="square" aria-hidden="true">
+            <path d="M5 5l14 14M19 5L5 19"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="wrap section blog" aria-labelledby="blog-h">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="section-num">//</span>
+          <h1 id="blog-h">Blog.</h1>
+        </div>
+        <span class="section-head__aside"><a class="tlink" href="/feed.xml">rss feed</a></span>
+      </div>
+      <p class="section-intro__text">Longer notes on platform engineering and cloud security: what I found, how I
+        checked it, and what I would do about it. Client work stays anonymised; anything still unfixed stays
+        out.</p>
+
+      <div class="work-grid">
+
+        <article class="box work-card post-card reveal">
+          <div class="work-card__bar bg-lime"><span>AI + CLOUD SECURITY</span><span><time datetime="2026-12-16">16 December 2026</time></span></div>
+          <div class="work-card__body">
+            <h2 class="post-card__title"><a href="/blog/keep-credentials-away-from-the-llm.html">Keep credentials away from the LLM</a></h2>
+            <p>Why I would not point an AI agent at a cloud account to audit it, and the design I would build instead: a deterministic collector with the only credentials, and a model with none.</p>
+            <p class="work-card__stack">AWS · Google Cloud · Firebase · Prowler · MCP · LLMs · 8 min read</p>
+            <div class="work-card__actions">
+              <a class="btn btn--sm btn--strong" href="/blog/keep-credentials-away-from-the-llm.html">Read it →<span
+                  class="visually-hidden">: Keep credentials away from the LLM</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="box work-card work-card--orange post-card reveal">
+          <div class="work-card__bar bg-orange"><span>GOOGLE CLOUD IAM</span><span><time datetime="2026-12-16">16 December 2026</time></span></div>
+          <div class="work-card__body">
+            <h2 class="post-card__title"><a href="/blog/gcp-viewer-reads-function-source.html">GCP&#x27;s Viewer role can download your Cloud Functions&#x27; source</a></h2>
+            <p>The docs say basic Viewer cannot see function source code. The role definition says it can, and so did a Viewer-only account. Why that matters, and how to check your own projects.</p>
+            <p class="work-card__stack">Google Cloud · IAM · Cloud Functions · gcloud · 3 min read</p>
+            <div class="work-card__actions">
+              <a class="btn btn--sm btn--strong" href="/blog/gcp-viewer-reads-function-source.html">Read it →<span
+                  class="visually-hidden">: GCP&#x27;s Viewer role can download your Cloud Functions&#x27; source</span></a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>&copy; 2026 Nayeem Fardin · <a href="/feed.xml">rss</a></p>
+      <p>built with biriyani &amp; caffeine · uptime: so far so good</p>
+    </div>
+  </footer>
+
+  <button type="button" id="backToTopBtn" class="icon-btn back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"
+      aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"></path>
+    </svg>
+  </button>
+
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>

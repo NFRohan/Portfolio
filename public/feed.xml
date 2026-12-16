@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Nayeem Fardin: blog</title>
+    <link>https://nayeemfardin.dev/blog/</link>
+    <atom:link href="https://nayeemfardin.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Notes on platform engineering and cloud security.</description>
+    <language>en</language>
+    <lastBuildDate>Wed, 16 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Keep credentials away from the LLM</title>
+      <link>https://nayeemfardin.dev/blog/keep-credentials-away-from-the-llm.html</link>
+      <guid isPermaLink="true">https://nayeemfardin.dev/blog/keep-credentials-away-from-the-llm.html</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Why AI agents are a poor fit for read-only cloud security audits, and a safer design: a credential-holding collector, a credential-less LLM over snapshots, defences against prompt injection through cloud logs and tags, and findings that actually get fixed.</description>
+    </item>
+    <item>
+      <title>GCP&#x27;s Viewer role can download your Cloud Functions&#x27; source</title>
+      <link>https://nayeemfardin.dev/blog/gcp-viewer-reads-function-source.html</link>
+      <guid isPermaLink="true">https://nayeemfardin.dev/blog/gcp-viewer-reads-function-source.html</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Google Cloud&#x27;s basic Viewer role includes cloudfunctions.functions.sourceCodeGet, despite documentation saying Viewer cannot view function source. Why that turns secrets in function code into a privilege escalation, and gcloud commands to check your projects.</description>
+    </item>
+  </channel>
+</rss>

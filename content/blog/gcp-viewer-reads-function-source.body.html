@@ -1,0 +1,97 @@
+          <p class="case-lede">Google's documentation says the basic Viewer role cannot see a Cloud Function's source
+            code. During a read-only audit on 13 December 2026, the role itself said otherwise: <code>roles/viewer</code>
+            includes <code>cloudfunctions.functions.sourceCodeGet</code>, and a Viewer-only account downloaded function
+            source without any trouble.</p>
+
+          <div class="case-callout">
+            <strong>Short version</strong>
+            If you hand out Viewer as "read-only", everyone holding it can read your functions' code, and any secret
+            baked into that code. Check the permission, not the role name. Commands to check your own projects are
+            below.
+          </div>
+
+          <h2 id="docs">What the docs say</h2>
+          <p>The IAM page for 1st-gen Cloud Functions describes the basic Viewer role as giving read access to
+            functions, and says it "does not let them view the source code"
+            (<a href="https://docs.cloud.google.com/functions/1stgendocs/concepts/iam" target="_blank"
+              rel="noopener">Cloud Functions 1st gen, IAM</a>). That sentence is the reason a lot of teams treat
+            Viewer as safe to give to auditors, contractors, dashboards and CI jobs.</p>
+
+          <h2 id="role">What the role says</h2>
+          <p>I was auditing a project from a Viewer-only identity, and I check what a role contains rather than what
+            it is called. The role definition lists the permission that controls source download:</p>
+          <pre class="case-ascii">$ gcloud iam roles describe roles/viewer --format=json | grep -i sourcecodeget
+    "cloudfunctions.functions.sourceCodeGet",</pre>
+          <p>That permission is what the Cloud Functions API checks before it hands out a download link for a
+            function's source archive. With the Viewer identity, requesting that link and fetching the archive both
+            succeeded. The archive was inspected in memory for embedded credentials, and nothing from it was kept.</p>
+          <p>So the documentation is out of date, or describes a role that no longer matches its definition. Basic
+            and predefined roles change over time, and the role definition is what IAM enforces, so that is the one
+            to trust.</p>
+
+          <h2 id="why">Why it matters</h2>
+          <p>Source code on its own is a leak, not a breach. The problem is what people put in it. Functions are
+            small, written quickly, and often deployed by copying a working folder, including a
+            <code>service-account.json</code> or an API key pasted into a config file. Once Viewer can download the
+            source, the real question is <strong>what the most powerful credential in any function bundle can
+              do</strong>, because every Viewer effectively holds it.</p>
+          <p>On one audit, that turned out to be a service-account key with rights to impersonate other service
+            accounts, including ones with Owner-level access. A role everyone thought of as read-only was one
+            download away from full control of the project.</p>
+          <p>It is not the only surprise in that role. In an <a href="/platform-security.html#llmjacking">LLMjacking
+              incident I investigated</a>, a leaked key with only Viewer was enough to run AI models on the victim's
+            bill, because Viewer includes model prediction too.</p>
+          <div class="eng-highlight">
+            <p class="eng-highlight__title">It matters more if you point AI at your cloud</p>
+            <p><span class="eng-highlight__fix">Risk</span> An automated audit or an AI agent running with Viewer will
+              pull function source, and any secrets in it, into whatever it feeds to a model provider. I wrote about
+              keeping credentials and raw cloud data away from the LLM in <a
+                href="/blog/keep-credentials-away-from-the-llm.html">a longer post</a>.</p>
+          </div>
+
+          <h2 id="check">Check your own projects</h2>
+          <p>Run these against projects you own or are authorised to audit. All of them are read-only.</p>
+          <ol>
+            <li><strong>Confirm the role still includes it.</strong> Roles change, so check today rather than trusting
+              this post.
+              <pre class="case-ascii">gcloud iam roles describe roles/viewer --format=json | grep -i sourcecodeget</pre>
+            </li>
+            <li><strong>See who holds Viewer on the project.</strong> Remember that Viewer granted on a folder or the
+              organisation is inherited too.
+              <pre class="case-ascii">gcloud projects get-iam-policy PROJECT_ID \
+  --flatten="bindings[].members" \
+  --filter="bindings.role=roles/viewer" \
+  --format="value(bindings.members)"</pre>
+            </li>
+            <li><strong>Find everyone who can download source, from any role.</strong> Policy Analyzer answers the
+              question by permission, including inherited and group grants.
+              <pre class="case-ascii">gcloud asset analyze-iam-policy --project=PROJECT_ID \
+  --permissions=cloudfunctions.functions.sourceCodeGet</pre>
+            </li>
+            <li><strong>Look inside your own bundles.</strong> Download the source of each function you own and
+              search it for <code>"private_key"</code>, <code>"type": "service_account"</code>, API keys and
+              connection strings. If you find a key, assume everyone in step 3 has it.</li>
+          </ol>
+
+          <h2 id="fix">What to do about it</h2>
+          <ul>
+            <li><strong>Get secrets out of source.</strong> Use Secret Manager, or better, no secret at all: a function
+              already runs as a service account, so give that account the access it needs instead of shipping
+              someone else's key.</li>
+            <li><strong>Rotate any key you found</strong>, then delete it. Keys in source have been copied to every
+              laptop and pipeline that ever built the function.</li>
+            <li><strong>Stop new keys.</strong> The organisation policy constraint
+              <code>iam.disableServiceAccountKeyCreation</code> blocks service-account key creation outright.</li>
+            <li><strong>Stop using basic roles for automation and auditors.</strong> Narrower predefined roles such as
+              <code>roles/cloudasset.viewer</code>, <code>roles/iam.securityReviewer</code>,
+              <code>roles/logging.viewer</code> and <code>roles/firebaserules.viewer</code> cover most audit needs.
+              Run <code>gcloud iam roles describe</code> on each one before you ask for it, for the same reason this
+              post exists.</li>
+          </ul>
+
+          <div class="case-callout">
+            <strong>Scope, honestly</strong>
+            This was observed on 1st-gen Cloud Functions on 13 December 2026. I have not checked how 2nd-gen functions
+            and Cloud Run source deployments behave for Viewer, which store their source differently. If you test
+            them, I would like to hear what you find.
+          </div>

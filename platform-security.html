@@ -28,8 +28,8 @@
         "image": "https://nayeemfardin.dev/og-image.png",
         "author": { "@id": "https://nayeemfardin.dev/#person", "@type": "Person", "name": "Nayeem Fardin" },
         "publisher": { "@id": "https://nayeemfardin.dev/#person" },
-        "datePublished": "2026-12-14",
-        "dateModified": "2026-12-14",
+        "datePublished": "2026-12-14T09:00:00+06:00",
+        "dateModified": "2026-12-16T09:00:00+06:00",
         "inLanguage": "en",
         "isPartOf": { "@id": "https://nayeemfardin.dev/#website" },
         "about": ["Cloud Security", "Incident Response", "FinOps", "Platform Engineering"]
@@ -95,6 +95,7 @@
           <li><a class="navlink" href="/#security">← back</a></li>
           <li><a class="navlink" href="/#about">about</a></li>
           <li><a class="navlink" href="/#experience">experience</a></li>
+          <li><a class="navlink" href="/blog/">blog</a></li>
           <li><a class="navlink" href="/#contact">contact</a></li>
         </ul>
         <a class="btn header-cta" href="/resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
@@ -148,7 +149,7 @@
 
         <div class="case-metric-grid">
           <div class="case-metric">
-            <span class="case-metric__value">40</span>
+            <span class="case-metric__value">44</span>
             <span class="case-metric__label">audit findings across AWS and Google Cloud</span>
           </div>
           <div class="case-metric">
@@ -182,8 +183,11 @@
             <li>No connection was made to any workload: no databases, brokers, admin UIs or bucket objects. Exposure
               was established from configuration and IAM alone.</li>
             <li>No application data, secret values or environment variables were read. Test credentials found in
-              configuration were counted, not recorded.</li>
-            <li>API calls were paced at three to four a second, and the collectors stopped on the first throttling
+              configuration were counted, not recorded. Function source was inspected in memory for embedded
+              credentials, and only the fact that a key was there, never the key, went into the evidence.</li>
+            <li>No active testing: no port scanned, no service connected to, no function invoked, no credential
+              tried.</li>
+            <li>API calls were paced 0.25 to 0.6 seconds apart, and the collectors stopped on the first throttling
               response.</li>
           </ul>
 
@@ -193,7 +197,7 @@
             plus an inventory sweep of the other fifteen. Prowler reports one result per resource, so a single
             missing setting on 89 container repositories becomes 89 failures. Hundreds of failed results came from
             fewer than a hundred distinct checks.</p>
-          <p>The report consolidates those by <strong>root cause and remediation owner</strong> into 22 findings, and
+          <p>The report consolidates those by <strong>root cause and remediation owner</strong> into 23 findings, and
             adds what a benchmark cannot see: 90 days of activity history, usage metrics showing whether an exposed
             database is actually in use, cross-account grants, and which workloads share an account. Every failed
             check is either assigned to a finding or explicitly marked as not reported, with a reason. The build
@@ -230,6 +234,40 @@
           <p>Findings were re-rated once the application team explained how the app actually used each service, so
             the report does not ask anyone to fix something that cannot be reached. Each one carries evidence, a
             recommended fix with production-safety notes, and a way to verify the fix afterwards.</p>
+
+          <h3>Critical findings get a threat model, not just a label</h3>
+          <p>A list of criticals tells an owner what is wrong. It doesn't tell them who could use it, how fast, or
+            what to do first. For the December round I wrote a separate report for the findings rated Critical,
+            8 of the 44, and gave each one the same structure:</p>
+          <ul>
+            <li><strong>A score you can argue with.</strong> Likelihood times impact, each from 1 to 5, with every
+              level defined: "anonymous, no discovery step, commodity tooling" is a 5, "needs a commonly stolen
+              secret" is a 3. Critical means 15 or more.</li>
+            <li><strong>Who, not just what.</strong> Each finding is mapped to the actor who could exploit it: anyone
+              on the internet, the holder of one stolen password, or someone with a legitimate low-privilege role.
+              Five of the eight needed no credential at all.</li>
+            <li><strong>Shared vocabulary.</strong> Attack paths map to MITRE ATT&amp;CK, weaknesses to CWE and fixes
+              to ISO 27001 controls, so the client's security and compliance people can file them without
+              translating.</li>
+            <li><strong>"Deliberately not done", with a confidence level.</strong> Every finding says what was not
+              tested and why, for example "no connection was attempted to either database, so whether the password is
+              strong is unknown", and separates what is certain from what the owner has to confirm.</li>
+            <li><strong>Re-verified on the morning it shipped.</strong> Every critical was checked against live
+              configuration again before the report went out, so nobody acts on something already fixed.</li>
+            <li><strong>Urgent steps that are safe to take.</strong> The first actions were chosen to carry little or
+              no production risk and to roll back immediately, so they could be approved in days rather than
+              scheduled for a change window. Each finding ends with a testable "done when".</li>
+          </ul>
+          <p>Where the audience isn't technical, the evidence gets a plain-language page of its own: for storage
+            exposure, a single view per bucket of who can download its files, the API evidence behind it and the fix,
+            written for the people who own the data rather than the people who run the cloud.</p>
+
+          <h3>Say what the logs can't tell you</h3>
+          <p>Every client's first question about an exposure is whether anyone used it. Ninety days of
+            administrative and sign-in activity showed no sign of compromise, and the report says that plainly. It
+            also says what that does <em>not</em> prove: the services involved didn't log data access, so whether
+            exposed data was read can't be determined either way. That gap is why turning on the missing logging was
+            part of the urgent plan, not a later recommendation.</p>
 
           <div class="case-callout">
             <strong>Why audit more than once</strong>
@@ -269,7 +307,9 @@
             <p class="eng-highlight__title">What I took from it</p>
             <p><span class="eng-highlight__fix">Lesson</span> A long-lived key is a liability whatever role it has.
               "Read-only" roles in Google Cloud are broader than they sound, and the only way to know is to check the
-              permission, not the role name.</p>
+              permission, not the role name. A later audit found another case: <a
+                href="/blog/gcp-viewer-reads-function-source.html">Viewer can download Cloud Functions
+                source</a>.</p>
             <p><span class="eng-highlight__fix">Lesson</span> An RCA without evidence is a guess with a header. The
               metrics and logs that settled this one were available the whole time.</p>
           </div>
@@ -349,6 +389,10 @@
               or exports it cites.</li>
             <li><strong>Say what wasn't checked.</strong> Each deliverable has a limitations section: what read-only
               access could not see, and what is left for the client to verify.</li>
+            <li><strong>Automate the collection, not the judgement.</strong> Each monthly round takes long enough that
+              automating it is worth doing, but the design that survives prompt injection keeps credentials away from
+              any model. I wrote that up as <a href="/blog/keep-credentials-away-from-the-llm.html">Keep
+                credentials away from the LLM</a>.</li>
             <li><strong>Cost and security are the same investigation.</strong> The LLMjacking case started as a bill.
               The query-cost work surfaced lost writes and stale keys.</li>
           </ul>
@@ -399,6 +443,15 @@
             <ul>
               <li>CIS AWS Foundations 5.0</li>
               <li>AWS Foundational Security Best Practices</li>
+              <li>MITRE ATT&amp;CK (Cloud), CWE</li>
+              <li>ISO/IEC 27001:2022 Annex A</li>
+            </ul>
+          </div>
+          <div class="project-sidebar__section">
+            <div class="project-sidebar__heading">Blog</div>
+            <ul>
+              <li><a href="/blog/keep-credentials-away-from-the-llm.html">Keep credentials away from the LLM</a></li>
+              <li><a href="/blog/gcp-viewer-reads-function-source.html">Viewer can read your function source</a></li>
             </ul>
           </div>
           <div class="project-sidebar__section">

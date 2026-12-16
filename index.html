@@ -50,7 +50,7 @@
         },
         "primaryImageOfPage": "https://nayeemfardin.dev/og-image.png",
         "inLanguage": "en",
-        "dateModified": "2026-12-14"
+        "dateModified": "2026-12-17T09:00:00+06:00"
       },
       {
         "@type": "Person",
@@ -485,6 +485,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="Nayeem Fardin: blog" href="/feed.xml" />
   <link rel="stylesheet" href="/style.css" />
 
   <script defer src="/_vercel/insights/script.js"></script>
@@ -509,6 +510,7 @@
           <li><a class="navlink" href="#security">security</a></li>
           <li><a class="navlink" href="#work">work</a></li>
           <li><a class="navlink" href="#notes">field-notes</a></li>
+          <li><a class="navlink" href="/blog/">blog</a></li>
           <li><a class="navlink" href="#faq">faq</a></li>
           <li><a class="navlink" href="#contact">contact</a></li>
         </ul>
@@ -578,8 +580,14 @@
           <ol class="events">
             <li>
               <time datetime="2026-12">DEC '26</time>
+              <span class="chip chip--sm bg-orange">blog</span>
+              <p>Started a <a class="tlink" href="/blog/">blog</a>: why AI audit agents shouldn't hold cloud
+                credentials, and a GCP Viewer role that reads more than its docs say.</p>
+            </li>
+            <li>
+              <time datetime="2026-12">DEC '26</time>
               <span class="chip chip--sm bg-lime">audit</span>
-              <p>Read-only security audits of a client's AWS and GCP estates: 40 findings, each with a safe fix and a
+              <p>Read-only security audits of a client's AWS and GCP estates: 44 findings, each with a safe fix and a
                 check.</p>
             </li>
             <li>
@@ -735,7 +743,7 @@
             <p>Configuration and activity audits of a production estate split across AWS and Google Cloud. Benchmark
               results are consolidated by root cause and remediation owner, every failed check is accounted for, and
               the report is generated from the evidence it cites.</p>
-            <div class="chips"><span class="chip">40 findings</span><span class="chip">17 regions swept</span><span
+            <div class="chips"><span class="chip">44 findings</span><span class="chip">17 regions swept</span><span
                 class="chip">1,637 benchmark checks</span></div>
             <p class="work-card__stack">Prowler · CIS AWS 5.0 · AWS FSBP · boto3 · gcloud · Firebase rules · IAM</p>
             <p class="work-card__note"><b>safety →</b> read-only credentials, paced API calls, no application data
@@ -1002,7 +1010,8 @@
         <span class="section-head__aside">incidents and bugs from work, projects and the homelab</span>
       </div>
       <p class="section-intro__text reveal">Short versions of things that broke, across everything on
-        this site. Each one links to the page where the whole story is told.</p>
+        this site. Each one links to the page where the whole story is told. Longer pieces live on the
+        <a class="tlink" href="/blog/">blog</a>.</p>
       <div class="notes-grid">
         <article class="box note reveal">
           <div class="note__top"><span class="chip bg-orange">work</span><span>go-live</span></div>

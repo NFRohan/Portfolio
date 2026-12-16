@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GCP&#x27;s Viewer role can download your Cloud Functions&#x27; source | Nayeem Fardin</title>
+  <meta name="description"
+    content="Google Cloud&#x27;s basic Viewer role includes cloudfunctions.functions.sourceCodeGet, despite documentation saying Viewer cannot view function source. Why that turns secrets in function code into a privilege escalation, and gcloud commands to check your projects." />
+  <meta name="author" content="Nayeem Fardin" />
+  <meta name="keywords"
+    content="GCP Viewer role, roles/viewer, cloudfunctions.functions.sourceCodeGet, Cloud Functions source code, GCP IAM, privilege escalation, service account keys, Google Cloud security, Nayeem Fardin" />
+  <link rel="canonical" href="https://nayeemfardin.dev/blog/gcp-viewer-reads-function-source.html" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="theme-color" content="#E9ECEF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://nayeemfardin.dev/blog/gcp-viewer-reads-function-source.html#article",
+      "headline": "GCP's Viewer role can download your Cloud Functions' source",
+      "description": "Google Cloud's basic Viewer role includes cloudfunctions.functions.sourceCodeGet, despite documentation saying Viewer cannot view function source. Why that turns secrets in function code into a privilege escalation, and gcloud commands to check your projects.",
+      "url": "https://nayeemfardin.dev/blog/gcp-viewer-reads-function-source.html",
+      "mainEntityOfPage": "https://nayeemfardin.dev/blog/gcp-viewer-reads-function-source.html",
+      "image": "https://nayeemfardin.dev/og/gcp-viewer-reads-function-source.png",
+      "author": {
+        "@id": "https://nayeemfardin.dev/#person",
+        "@type": "Person",
+        "name": "Nayeem Fardin",
+        "url": "https://nayeemfardin.dev/"
+      },
+      "publisher": {
+        "@id": "https://nayeemfardin.dev/#person"
+      },
+      "datePublished": "2026-12-16T09:00:00+06:00",
+      "dateModified": "2026-12-16T09:00:00+06:00",
+      "wordCount": 797,
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://nayeemfardin.dev/blog/#blog"
+      },
+      "about": [
+        "Google Cloud IAM",
+        "Cloud Security",
+        "Privilege Escalation"
+      ],
+      "keywords": [
+        "Google Cloud",
+        "IAM",
+        "Cloud Functions",
+        "gcloud"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nayeemfardin.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://nayeemfardin.dev/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GCP's Viewer role can download your Cloud Functions' source"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <meta property="og:title" content="GCP&#x27;s Viewer role can download your Cloud Functions&#x27; source" />
+  <meta property="og:description"
+    content="Docs say basic Viewer can&#x27;t see Cloud Functions source. roles/viewer includes sourceCodeGet, and a Viewer-only account downloaded it. Here&#x27;s why that matters and how to check." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://nayeemfardin.dev/blog/gcp-viewer-reads-function-source.html" />
+  <meta property="og:image" content="https://nayeemfardin.dev/og/gcp-viewer-reads-function-source.png" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1260" />
+  <meta property="og:image:alt" content="GCP&#x27;s Viewer role can download your Cloud Functions&#x27; source" />
+  <meta property="og:site_name" content="Nayeem Fardin" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2026-12-16T09:00:00+06:00" />
+  <meta property="article:author" content="Nayeem Fardin" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GCP&#x27;s Viewer role can download your Cloud Functions&#x27; source" />
+  <meta name="twitter:description"
+    content="Docs say basic Viewer can&#x27;t see Cloud Functions source. roles/viewer includes sourceCodeGet, and a Viewer-only account downloaded it. Here&#x27;s why that matters and how to check." />
+  <meta name="twitter:image" content="https://nayeemfardin.dev/og/gcp-viewer-reads-function-source.png" />
+
+  <script src="/head.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="Nayeem Fardin: blog" href="/feed.xml" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/project-styles.css" />
+
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/" class="brand" aria-label="Nayeem Fardin, home">
+        <span class="brand__mark" aria-hidden="true">NF</span>
+        <span class="brand__name">nayeem.fardin</span>
+      </a>
+      <div class="site-nav__menu" id="siteMenu">
+        <ul class="site-nav__links">
+          <li><a class="navlink" href="/">← home</a></li>
+          <li><a class="navlink" href="/blog/">blog</a></li>
+          <li><a class="navlink" href="/platform-security.html">security</a></li>
+          <li><a class="navlink" href="/#work">work</a></li>
+          <li><a class="navlink" href="/#contact">contact</a></li>
+        </ul>
+        <a class="btn header-cta" href="/resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+      </div>
+      <div class="site-nav__actions">
+        <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"
+          aria-expanded="false" aria-controls="siteMenu">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="square" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18"></path>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="square" aria-hidden="true">
+            <path d="M5 5l14 14M19 5L5 19"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="project-showcase post" id="main">
+    <div class="container">
+
+      <a href="/blog/" class="brutalist-back-btn"><span aria-hidden="true">←</span> all posts</a>
+
+      <header class="project-showcase__header">
+        <p class="case-eyebrow"><span>blog / Google Cloud IAM / <time datetime="2026-12-16">16 December 2026</time> / 3 min read</span></p>
+        <h1 class="project-showcase__title post__title">GCP&#x27;s Viewer role can download your Cloud Functions&#x27; source</h1>
+        <p class="project-showcase__subtitle">The docs say basic Viewer cannot see function source code. The role definition says it can, and so did a Viewer-only account. Why that matters, and how to check your own projects.</p>
+      </header>
+
+      <div class="project-showcase__content">
+        <article class="project-showcase__body">
+
+          <p class="case-lede">Google's documentation says the basic Viewer role cannot see a Cloud Function's source
+            code. During a read-only audit on 13 December 2026, the role itself said otherwise: <code>roles/viewer</code>
+            includes <code>cloudfunctions.functions.sourceCodeGet</code>, and a Viewer-only account downloaded function
+            source without any trouble.</p>
+
+          <div class="case-callout">
+            <strong>Short version</strong>
+            If you hand out Viewer as "read-only", everyone holding it can read your functions' code, and any secret
+            baked into that code. Check the permission, not the role name. Commands to check your own projects are
+            below.
+          </div>
+
+          <h2 id="docs">What the docs say</h2>
+          <p>The IAM page for 1st-gen Cloud Functions describes the basic Viewer role as giving read access to
+            functions, and says it "does not let them view the source code"
+            (<a href="https://docs.cloud.google.com/functions/1stgendocs/concepts/iam" target="_blank"
+              rel="noopener">Cloud Functions 1st gen, IAM</a>). That sentence is the reason a lot of teams treat
+            Viewer as safe to give to auditors, contractors, dashboards and CI jobs.</p>
+
+          <h2 id="role">What the role says</h2>
+          <p>I was auditing a project from a Viewer-only identity, and I check what a role contains rather than what
+            it is called. The role definition lists the permission that controls source download:</p>
+          <pre class="case-ascii">$ gcloud iam roles describe roles/viewer --format=json | grep -i sourcecodeget
+    "cloudfunctions.functions.sourceCodeGet",</pre>
+          <p>That permission is what the Cloud Functions API checks before it hands out a download link for a
+            function's source archive. With the Viewer identity, requesting that link and fetching the archive both
+            succeeded. The archive was inspected in memory for embedded credentials, and nothing from it was kept.</p>
+          <p>So the documentation is out of date, or describes a role that no longer matches its definition. Basic
+            and predefined roles change over time, and the role definition is what IAM enforces, so that is the one
+            to trust.</p>
+
+          <h2 id="why">Why it matters</h2>
+          <p>Source code on its own is a leak, not a breach. The problem is what people put in it. Functions are
+            small, written quickly, and often deployed by copying a working folder, including a
+            <code>service-account.json</code> or an API key pasted into a config file. Once Viewer can download the
+            source, the real question is <strong>what the most powerful credential in any function bundle can
+              do</strong>, because every Viewer effectively holds it.</p>
+          <p>On one audit, that turned out to be a service-account key with rights to impersonate other service
+            accounts, including ones with Owner-level access. A role everyone thought of as read-only was one
+            download away from full control of the project.</p>
+          <p>It is not the only surprise in that role. In an <a href="/platform-security.html#llmjacking">LLMjacking
+              incident I investigated</a>, a leaked key with only Viewer was enough to run AI models on the victim's
+            bill, because Viewer includes model prediction too.</p>
+          <div class="eng-highlight">
+            <p class="eng-highlight__title">It matters more if you point AI at your cloud</p>
+            <p><span class="eng-highlight__fix">Risk</span> An automated audit or an AI agent running with Viewer will
+              pull function source, and any secrets in it, into whatever it feeds to a model provider. I wrote about
+              keeping credentials and raw cloud data away from the LLM in <a
+                href="/blog/keep-credentials-away-from-the-llm.html">a longer post</a>.</p>
+          </div>
+
+          <h2 id="check">Check your own projects</h2>
+          <p>Run these against projects you own or are authorised to audit. All of them are read-only.</p>
+          <ol>
+            <li><strong>Confirm the role still includes it.</strong> Roles change, so check today rather than trusting
+              this post.
+              <pre class="case-ascii">gcloud iam roles describe roles/viewer --format=json | grep -i sourcecodeget</pre>
+            </li>
+            <li><strong>See who holds Viewer on the project.</strong> Remember that Viewer granted on a folder or the
+              organisation is inherited too.
+              <pre class="case-ascii">gcloud projects get-iam-policy PROJECT_ID \
+  --flatten="bindings[].members" \
+  --filter="bindings.role=roles/viewer" \
+  --format="value(bindings.members)"</pre>
+            </li>
+            <li><strong>Find everyone who can download source, from any role.</strong> Policy Analyzer answers the
+              question by permission, including inherited and group grants.
+              <pre class="case-ascii">gcloud asset analyze-iam-policy --project=PROJECT_ID \
+  --permissions=cloudfunctions.functions.sourceCodeGet</pre>
+            </li>
+            <li><strong>Look inside your own bundles.</strong> Download the source of each function you own and
+              search it for <code>"private_key"</code>, <code>"type": "service_account"</code>, API keys and
+              connection strings. If you find a key, assume everyone in step 3 has it.</li>
+          </ol>
+
+          <h2 id="fix">What to do about it</h2>
+          <ul>
+            <li><strong>Get secrets out of source.</strong> Use Secret Manager, or better, no secret at all: a function
+              already runs as a service account, so give that account the access it needs instead of shipping
+              someone else's key.</li>
+            <li><strong>Rotate any key you found</strong>, then delete it. Keys in source have been copied to every
+              laptop and pipeline that ever built the function.</li>
+            <li><strong>Stop new keys.</strong> The organisation policy constraint
+              <code>iam.disableServiceAccountKeyCreation</code> blocks service-account key creation outright.</li>
+            <li><strong>Stop using basic roles for automation and auditors.</strong> Narrower predefined roles such as
+              <code>roles/cloudasset.viewer</code>, <code>roles/iam.securityReviewer</code>,
+              <code>roles/logging.viewer</code> and <code>roles/firebaserules.viewer</code> cover most audit needs.
+              Run <code>gcloud iam roles describe</code> on each one before you ask for it, for the same reason this
+              post exists.</li>
+          </ul>
+
+          <div class="case-callout">
+            <strong>Scope, honestly</strong>
+            This was observed on 1st-gen Cloud Functions on 13 December 2026. I have not checked how 2nd-gen functions
+            and Cloud Run source deployments behave for Viewer, which store their source differently. If you test
+            them, I would like to hear what you find.
+          </div>
+
+        </article>
+
+        <aside class="project-sidebar">
+          <div class="project-sidebar__section">
+            <div class="project-sidebar__heading">Published</div>
+            <p class="project-sidebar__value"><time datetime="2026-12-16">16 December 2026</time> · 3 min read</p>
+          </div>
+          <div class="project-sidebar__section">
+            <div class="project-sidebar__heading">On this page</div>
+            <ul>
+              <li><a href="#docs">What the docs say</a></li>
+              <li><a href="#role">What the role says</a></li>
+              <li><a href="#why">Why it matters</a></li>
+              <li><a href="#check">Check your own projects</a></li>
+              <li><a href="#fix">What to do about it</a></li>
+            </ul>
+          </div>
+          <div class="project-sidebar__section">
+            <div class="project-sidebar__heading">Topics</div>
+            <div class="skill-group__badges">
+              <span class="tech-tag">Google Cloud</span>
+              <span class="tech-tag">IAM</span>
+              <span class="tech-tag">Cloud Functions</span>
+              <span class="tech-tag">gcloud</span>
+            </div>
+          </div>
+          <div class="project-sidebar__section">
+            <div class="project-sidebar__heading">Related</div>
+            <ul>
+              <li><a href="/blog/keep-credentials-away-from-the-llm.html">Keep credentials away from the LLM</a></li>
+              <li><a href="/platform-security.html">Platform &amp; security work</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <nav class="case-next" aria-label="More">
+    <a href="/blog/">
+      <span class="case-next__kicker">← ALL POSTS</span>
+      <span class="case-next__title">Blog</span>
+    </a>
+    <a href="/blog/keep-credentials-away-from-the-llm.html" class="case-next__fwd">
+      <span class="case-next__kicker">NEXT POST →</span>
+      <span class="case-next__title">Keep credentials away from the LLM</span>
+    </a>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>&copy; 2026 Nayeem Fardin · <a href="/feed.xml">rss</a></p>
+      <p>built with biriyani &amp; caffeine · uptime: so far so good</p>
+    </div>
+  </footer>
+
+  <button type="button" id="backToTopBtn" class="icon-btn back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"
+      aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"></path>
+    </svg>
+  </button>
+
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>
