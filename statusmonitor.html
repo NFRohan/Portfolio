@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>StatusMonitor | Nayeem Fardin</title>
+    <title>StatusMonitor: real-time monitoring over Kafka | Nayeem Fardin</title>
     <meta name="description"
         content="StatusMonitor: real-time distributed monitoring with FastAPI microservices, a Kafka ingestion pipeline, tiered InfluxDB retention, and a React 19 dashboard." />
     <meta name="author" content="Nayeem Fardin" />
@@ -21,7 +21,7 @@
             {
                 "@type": "Article",
                 "@id": "https://nayeemfardin.dev/statusmonitor.html#article",
-                "headline": "StatusMonitor — Real-Time Infrastructure Monitoring",
+                "headline": "StatusMonitor: real-time monitoring over Kafka",
                 "name": "StatusMonitor — Real-Time Infrastructure Monitoring",
                 "description": "Engineering case study of a real-time distributed monitoring system: a Python agent pushing metrics through Kafka to FastAPI services, Redis-cached JWT auth, tiered InfluxDB downsampling, a React 19 dashboard and Telegram alerts.",
                 "url": "https://nayeemfardin.dev/statusmonitor.html",
@@ -92,7 +92,7 @@
     </script>
 
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="StatusMonitor | Nayeem Fardin" />
+    <meta property="og:title" content="StatusMonitor: real-time monitoring over Kafka" />
     <meta property="og:description"
         content="Real-time distributed monitoring: a Python agent streams metrics through Kafka to FastAPI services, with tiered InfluxDB downsampling, a live React 19 dashboard and Telegram alerts." />
     <meta property="og:type" content="article" />
@@ -106,7 +106,7 @@
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="StatusMonitor | Nayeem Fardin" />
+    <meta name="twitter:title" content="StatusMonitor: real-time monitoring over Kafka" />
     <meta name="twitter:description"
         content="Real-time distributed monitoring: a Python agent streams metrics through Kafka to FastAPI services, with tiered InfluxDB downsampling, a live React 19 dashboard and Telegram alerts." />
     <meta name="twitter:image" content="https://nayeemfardin.dev/og-image.png" />
@@ -146,9 +146,10 @@
       </a>
       <div class="site-nav__menu" id="siteMenu">
         <ul class="site-nav__links">
-          <li><a class="navlink" href="/#work">← all work</a></li>
-          <li><a class="navlink" href="/#about">about</a></li>
-          <li><a class="navlink" href="/#experience">experience</a></li>
+          <li><a class="navlink" href="/">← home</a></li>
+          <li><a class="navlink" href="/platform-security.html">security</a></li>
+          <li><a class="navlink" href="/#work">work</a></li>
+          <li><a class="navlink" href="/blog/">blog</a></li>
           <li><a class="navlink" href="/#contact">contact</a></li>
         </ul>
         <a class="btn header-cta" href="https://github.com/NFRohan/statusmonitor" target="_blank" rel="noopener">GitHub ↗</a>
@@ -204,7 +205,7 @@
 
             <div class="project-showcase__content">
                 <article class="project-showcase__body">
-                    <h2>Overview</h2>
+                    <h2 id="overview">Overview</h2>
                     <p>StatusMonitor is a comprehensive system monitoring solution that collects, stores, and visualizes
                         real-time metrics from multiple machines. It features a modern <strong>React 19</strong>
                         dashboard with interactive charts, WebSocket-based live updates, and robust historical data
@@ -214,7 +215,7 @@
                         effectively against significant payload loads without bogging down the auth layer or history
                         buckets.</p>
 
-                    <h2>Core Engineering Highlights</h2>
+                    <h2 id="core-engineering-highlights">Core Engineering Highlights</h2>
 
                     <div class="eng-highlight">
                         <div class="eng-highlight__title">The Kafka Data Pipeline</div>

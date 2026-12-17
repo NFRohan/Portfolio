@@ -975,3 +975,41 @@ img.expanded {
 .post .project-sidebar::before {
   content: "// post.yaml";
 }
+
+.post__byline {
+  margin: 18px 0 0;
+  font-family: var(--ff-mono);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.post__byline a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.post-faq {
+  margin: 8px 0 40px;
+}
+
+.post-author {
+  margin: 64px 0 0;
+  padding: 22px 24px;
+  border: 3px solid var(--line);
+  background: var(--surface);
+  box-shadow: 6px 6px 0 var(--box-shadow-c);
+}
+
+.post-author p {
+  margin: 0;
+  font-size: 16px;
+}
+
+.post-author .post-author__name {
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -.01em;
+}

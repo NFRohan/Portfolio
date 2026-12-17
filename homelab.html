@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HomeLab | Nayeem Fardin</title>
+    <title>HomeLab: 19 rootless Podman containers as systemd Quadlets | Nayeem Fardin</title>
     <meta name="description"
         content="HomeLab: two hosts running 19 rootless Podman containers as systemd Quadlets, with split-horizon DNS, SELinux enforcing, and backups verified by real restores." />
     <meta name="author" content="Nayeem Fardin" />
@@ -22,7 +22,7 @@
             {
                 "@type": "Article",
                 "@id": "https://nayeemfardin.dev/homelab.html#article",
-                "headline": "HomeLab — Operating a Two-Host Self-Hosted Platform",
+                "headline": "HomeLab: 19 rootless Podman containers as systemd Quadlets",
                 "name": "HomeLab — Operating a Two-Host Self-Hosted Platform",
                 "description": "Engineering case study of a two-machine self-hosted platform: 19 rootless podman containers managed as systemd Quadlets, split-horizon DNS serving two audiences from one set of names, digest-pinned images under SELinux enforcing, and an offsite backup proven by weekly restore-and-checksum rather than assumed.",
                 "url": "https://nayeemfardin.dev/homelab.html",
@@ -99,7 +99,7 @@
     </script>
 
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="HomeLab | Nayeem Fardin" />
+    <meta property="og:title" content="HomeLab: 19 rootless Podman containers as systemd Quadlets" />
     <meta property="og:description"
         content="Two hosts, 19 rootless podman containers as systemd Quadlets, split-horizon DNS, digest-pinned images under SELinux, and an offsite backup proven by weekly restores rather than assumed." />
     <meta property="og:type" content="article" />
@@ -113,7 +113,7 @@
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="HomeLab | Nayeem Fardin" />
+    <meta name="twitter:title" content="HomeLab: 19 rootless Podman containers as systemd Quadlets" />
     <meta name="twitter:description"
         content="Two hosts, 19 rootless podman containers as systemd Quadlets, split-horizon DNS, digest-pinned images under SELinux, and an offsite backup proven by weekly restores rather than assumed." />
     <meta name="twitter:image" content="https://nayeemfardin.dev/og-image.png" />
@@ -151,9 +151,10 @@
       </a>
       <div class="site-nav__menu" id="siteMenu">
         <ul class="site-nav__links">
-          <li><a class="navlink" href="/#work">← all work</a></li>
-          <li><a class="navlink" href="/#about">about</a></li>
-          <li><a class="navlink" href="/#experience">experience</a></li>
+          <li><a class="navlink" href="/">← home</a></li>
+          <li><a class="navlink" href="/platform-security.html">security</a></li>
+          <li><a class="navlink" href="/#work">work</a></li>
+          <li><a class="navlink" href="/blog/">blog</a></li>
           <li><a class="navlink" href="/#contact">contact</a></li>
         </ul>
         <a class="btn header-cta" href="/resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
@@ -248,7 +249,7 @@
                         deployment repository.
                     </div>
 
-                    <h2>Why I Built This</h2>
+                    <h2 id="why-i-built-this">Why I Built This</h2>
                     <p>Most of my projects are things I build. This is the one I have to live with.</p>
 
                     <p>I started with the usual homelab motivation: learn some Linux, run some services, stop paying
@@ -268,7 +269,7 @@
                         operational state somewhere I could see it. That's probably been the most useful part of the
                         project.</p>
 
-                    <h2>The Two Hosts</h2>
+                    <h2 id="the-two-hosts">The Two Hosts</h2>
 
                     <h3>OptiPlex 3060 Micro</h3>
                     <p>The OptiPlex does the heavy lifting. It's an i5-8500T with integrated graphics, running
@@ -297,7 +298,7 @@
 
                     <p>The Pi isn't powerful. That's kind of the point.</p>
 
-                    <h2>Storage: The Disk Dictates the Layout</h2>
+                    <h2 id="storage-the-disk-dictates-the-layout">Storage: The Disk Dictates the Layout</h2>
                     <p>The server has roughly 119 GB of SSD and 932 GB of HDD.</p>
 
                     <p>The HDD is an <strong>SMR</strong> drive, which is perfectly reasonable for large sequential
@@ -333,7 +334,7 @@
                     <p>That particular failure mode is nasty because everything appears to work until you eventually
                         wonder where all your root filesystem space went.</p>
 
-                    <h2>Why Everything Is a systemd Unit</h2>
+                    <h2 id="why-everything-is-a-systemd-unit">Why Everything Is a systemd Unit</h2>
                     <p>I originally just wanted containers. Then I realised I also wanted them to behave like
                         services.</p>
 
@@ -361,7 +362,7 @@
 
                     <p>It's more manual than <code>latest</code>. That's intentional.</p>
 
-                    <h2>SELinux Without Turning It Off</h2>
+                    <h2 id="selinux-without-turning-it-off">SELinux Without Turning It Off</h2>
                     <p>SELinux was one of the things I specifically wanted to get comfortable with.</p>
 
                     <p>The easy homelab answer to a container permission problem is usually to add <code>:Z</code>.
@@ -375,7 +376,7 @@
                         SELinux errors as something to bypass and start treating them as information about which
                         boundary I had crossed.</p>
 
-                    <h2>Rootless Doesn't Mean "No Permissions Problems"</h2>
+                    <h2 id="rootless-doesn-t-mean-no-permissions">Rootless Doesn't Mean "No Permissions Problems"</h2>
                     <p>One slightly unintuitive part of the setup was figuring out how UID mapping actually
                         behaves.</p>
 
@@ -436,7 +437,7 @@
                     <p>I chose HTTP. Not every homelab problem needs a more complicated solution just because
                         production systems normally use HTTPS.</p>
 
-                    <h2>Backups: The Part I Actually Care About</h2>
+                    <h2 id="backups-the-part-i-actually-care">Backups: The Part I Actually Care About</h2>
                     <p>Every night, roughly 24 GB of important data gets copied offsite and encrypted. Every week, the
                         backup gets tested by actually restoring files.</p>
 
@@ -559,7 +560,7 @@
                         a different socket, namespace, protocol path, or discovery mechanism, test <em>that</em>.
                     </div>
 
-                    <h2>Constraints</h2>
+                    <h2 id="constraints">Constraints</h2>
                     <p>This thing is still a cheap homelab. That means it has limits.</p>
 
                     <h3>Memory</h3>
@@ -579,7 +580,7 @@
                         sustained random writes. So the storage layout is built around that limitation rather than
                         pretending the disk is something it isn't.</p>
 
-                    <h2>What I Actually Learned</h2>
+                    <h2 id="what-i-actually-learned">What I Actually Learned</h2>
                     <p>The biggest thing this project taught me is that building something and operating something are
                         very different activities.</p>
 

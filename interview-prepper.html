@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>interviewPrepper | Nayeem Fardin</title>
+    <title>interviewPrepper: LangGraph agents for 30-day study plans | Nayeem Fardin</title>
     <meta name="description"
         content="interviewPrepper: AI-powered interview preparation platform using LangChain, LangGraph, and multi-provider LLMs for personalized 30-day learning roadmaps." />
     <meta name="author" content="Nayeem Fardin" />
@@ -21,7 +21,7 @@
             {
                 "@type": "Article",
                 "@id": "https://nayeemfardin.dev/interview-prepper.html#article",
-                "headline": "interviewPrepper — AI-Powered Interview Preparation Platform",
+                "headline": "interviewPrepper: LangGraph agents for 30-day study plans",
                 "name": "interviewPrepper — AI-Powered Interview Preparation Platform",
                 "description": "Engineering case study of an AI interview preparation platform using LangChain, LangGraph, and multi-provider LLMs to generate personalized 30-day learning roadmaps.",
                 "url": "https://nayeemfardin.dev/interview-prepper.html",
@@ -92,7 +92,7 @@
     </script>
 
     <!-- Open Graph SEO -->
-    <meta property="og:title" content="interviewPrepper | Nayeem Fardin">
+    <meta property="og:title" content="interviewPrepper: LangGraph agents for 30-day study plans">
     <meta property="og:description"
         content="Paste a job posting, get a 30-day study plan: a LangGraph pipeline that scrapes the role, falls back to web search when the posting is thin, then drafts and reviews the plan across several LLM providers.">
     <meta property="og:type" content="article">
@@ -106,7 +106,7 @@
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="interviewPrepper | Nayeem Fardin">
+    <meta name="twitter:title" content="interviewPrepper: LangGraph agents for 30-day study plans">
     <meta name="twitter:description"
         content="Paste a job posting, get a 30-day study plan: a LangGraph pipeline that scrapes the role, falls back to web search when the posting is thin, then drafts and reviews the plan across several LLM providers.">
     <meta name="twitter:image" content="https://nayeemfardin.dev/og-image.png">
@@ -143,9 +143,10 @@
       </a>
       <div class="site-nav__menu" id="siteMenu">
         <ul class="site-nav__links">
-          <li><a class="navlink" href="/#work">← all work</a></li>
-          <li><a class="navlink" href="/#about">about</a></li>
-          <li><a class="navlink" href="/#experience">experience</a></li>
+          <li><a class="navlink" href="/">← home</a></li>
+          <li><a class="navlink" href="/platform-security.html">security</a></li>
+          <li><a class="navlink" href="/#work">work</a></li>
+          <li><a class="navlink" href="/blog/">blog</a></li>
           <li><a class="navlink" href="/#contact">contact</a></li>
         </ul>
         <a class="btn header-cta" href="https://github.com/NFRohan/interviewPrepper" target="_blank" rel="noopener">GitHub ↗</a>
@@ -197,7 +198,7 @@
             <div class="project-showcase__content">
                 <article class="project-showcase__body">
                     <section id="overview" class="project-section">
-                        <h2>Overview & AI Agents</h2>
+                        <h2 id="overview-ai-agents">Overview & AI Agents</h2>
                         <p>interviewPrepper is a sophisticated AI-powered learning platform that takes a job posting URL
                             and synthesizes a completely personalized 30-day study roadmap. By leveraging autonomous AI
                             agents to scrape, comprehend, and structure curriculum data, it directly attacks the
@@ -205,7 +206,7 @@
                     </section>
 
                     <section id="langgraph" class="project-section">
-                        <h2>LangGraph Orchestration</h2>
+                        <h2 id="langgraph-orchestration">LangGraph Orchestration</h2>
                         <p>The core intelligence isn't a single LLM prompt—it's a multi-step directed acyclic graph
                             (DAG) executed via LangGraph. This ensures accuracy and allows for dynamic fallback
                             mechanisms
@@ -233,7 +234,7 @@
                     </section>
 
                     <section id="features" class="project-section">
-                        <h2>Platform Features</h2>
+                        <h2 id="platform-features">Platform Features</h2>
 
                         <div class="eng-highlight">
                             <div class="eng-highlight__title">Multi-Provider LLM Switcher</div>
@@ -261,7 +262,7 @@
                     </section>
 
                     <section id="tech-stack" class="project-section">
-                        <h2>Core Technology</h2>
+                        <h2 id="core-technology">Core Technology</h2>
                         <ul>
                             <li><strong>Backend AI:</strong> FastAPI acts as the primary API host, while LangChain and
                                 LangGraph execute the multi-step agent reasoning loops.</li>

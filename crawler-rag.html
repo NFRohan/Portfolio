@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Crawler RAG DocHelper | Nayeem Fardin</title>
+    <title>Crawler RAG DocHelper: hybrid-search RAG over documentation | Nayeem Fardin</title>
     <meta name="description"
         content="Crawler RAG DocHelper: a RAG system that crawls documentation sites into Pinecone and answers questions with hybrid dense-sparse search and Cohere reranking." />
     <meta name="author" content="Nayeem Fardin" />
@@ -21,8 +21,8 @@
             {
                 "@type": "Article",
                 "@id": "https://nayeemfardin.dev/crawler-rag.html#article",
-                "headline": "Crawler RAG DocHelper — Local Retrieval-Augmented Generation",
-                "name": "Crawler RAG DocHelper — Local Retrieval-Augmented Generation",
+                "headline": "Crawler RAG DocHelper: hybrid-search RAG over documentation",
+                "name": "Crawler RAG DocHelper: hybrid-search RAG over documentation",
                 "description": "Engineering case study of a RAG system that crawls documentation into Pinecone and answers with Gemini, using hybrid dense-sparse search and Cohere reranking.",
                 "url": "https://nayeemfardin.dev/crawler-rag.html",
                 "mainEntityOfPage": {
@@ -91,7 +91,7 @@
     </script>
 
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Crawler RAG DocHelper | Nayeem Fardin" />
+    <meta property="og:title" content="Crawler RAG DocHelper: hybrid-search RAG over documentation" />
     <meta property="og:description"
         content="A RAG assistant that crawls documentation sites into Pinecone and answers with Gemini, using hybrid dense-sparse search and Cohere reranking so exact API names don't get lost." />
     <meta property="og:type" content="article" />
@@ -105,7 +105,7 @@
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Crawler RAG DocHelper | Nayeem Fardin" />
+    <meta name="twitter:title" content="Crawler RAG DocHelper: hybrid-search RAG over documentation" />
     <meta name="twitter:description"
         content="A RAG assistant that crawls documentation sites into Pinecone and answers with Gemini, using hybrid dense-sparse search and Cohere reranking so exact API names don't get lost." />
     <meta name="twitter:image" content="https://nayeemfardin.dev/og-image.png" />
@@ -145,9 +145,10 @@
       </a>
       <div class="site-nav__menu" id="siteMenu">
         <ul class="site-nav__links">
-          <li><a class="navlink" href="/#work">← all work</a></li>
-          <li><a class="navlink" href="/#about">about</a></li>
-          <li><a class="navlink" href="/#experience">experience</a></li>
+          <li><a class="navlink" href="/">← home</a></li>
+          <li><a class="navlink" href="/platform-security.html">security</a></li>
+          <li><a class="navlink" href="/#work">work</a></li>
+          <li><a class="navlink" href="/blog/">blog</a></li>
           <li><a class="navlink" href="/#contact">contact</a></li>
         </ul>
         <a class="btn header-cta" href="https://github.com/NFRohan/crawler-rag-dochelper" target="_blank" rel="noopener">GitHub ↗</a>
@@ -201,14 +202,14 @@
 
             <div class="project-showcase__content">
                 <article class="project-showcase__body">
-                    <h2>Overview</h2>
+                    <h2 id="overview">Overview</h2>
                     <p>This project automates the orchestration pipeline mapping documentation crawling to dynamic LLM
                         response contexts. It fundamentally relies on standardizing documentation indices (`llms.txt`)
                         to isolate relevant framework concepts, scraping them via <strong>Tavily</strong>, splitting
                         them into vectorized chunks, and interrogating the index using <strong>LangChain</strong>
                         orchestrated against <strong>Google Gemini</strong>.</p>
 
-                    <h2>Core Engineering Highlights</h2>
+                    <h2 id="core-engineering-highlights">Core Engineering Highlights</h2>
 
                     <div class="eng-highlight">
                         <div class="eng-highlight__title">Sparse-Dense Hybrid Search Implementation</div>

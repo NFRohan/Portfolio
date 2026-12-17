@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ShelfWatch | Nayeem Fardin</title>
+    <title>ShelfWatch: YOLO11 shelf detection on AWS EKS | Nayeem Fardin</title>
     <meta name="description"
         content="ShelfWatch: retail shelf detection with fine-tuned YOLO11L on AWS EKS — 4× faster CPU inference and 70–90% lower cost through INT8 quantization and Spot." />
     <meta name="author" content="Nayeem Fardin" />
@@ -21,7 +21,7 @@
             {
                 "@type": "Article",
                 "@id": "https://nayeemfardin.dev/shelfwatch.html#article",
-                "headline": "ShelfWatch — Retail Inventory Analysis with Object Detection",
+                "headline": "ShelfWatch: YOLO11 shelf detection on AWS EKS",
                 "name": "ShelfWatch — Retail Inventory Analysis with Object Detection",
                 "description": "Engineering case study of retail shelf detection with fine-tuned YOLO11L on AWS EKS: INT8 ONNX Runtime CPU inference, Spot capacity, and GitOps canary rollouts with ArgoCD and Argo Rollouts.",
                 "url": "https://nayeemfardin.dev/shelfwatch.html",
@@ -92,7 +92,7 @@
     </script>
 
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="ShelfWatch | Nayeem Fardin" />
+    <meta property="og:title" content="ShelfWatch: YOLO11 shelf detection on AWS EKS" />
     <meta property="og:description"
         content="Fine-tuned YOLO11L shelf detection on AWS EKS: INT8 ONNX Runtime for 4× faster CPU inference, Spot capacity for 70–90% lower cost, and canary model rollouts through Argo." />
     <meta property="og:type" content="article" />
@@ -106,7 +106,7 @@
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ShelfWatch | Nayeem Fardin" />
+    <meta name="twitter:title" content="ShelfWatch: YOLO11 shelf detection on AWS EKS" />
     <meta name="twitter:description"
         content="Fine-tuned YOLO11L shelf detection on AWS EKS: INT8 ONNX Runtime for 4× faster CPU inference, Spot capacity for 70–90% lower cost, and canary model rollouts through Argo." />
     <meta name="twitter:image" content="https://nayeemfardin.dev/og-image.png" />
@@ -146,9 +146,10 @@
       </a>
       <div class="site-nav__menu" id="siteMenu">
         <ul class="site-nav__links">
-          <li><a class="navlink" href="/#work">← all work</a></li>
-          <li><a class="navlink" href="/#about">about</a></li>
-          <li><a class="navlink" href="/#experience">experience</a></li>
+          <li><a class="navlink" href="/">← home</a></li>
+          <li><a class="navlink" href="/platform-security.html">security</a></li>
+          <li><a class="navlink" href="/#work">work</a></li>
+          <li><a class="navlink" href="/blog/">blog</a></li>
           <li><a class="navlink" href="/#contact">contact</a></li>
         </ul>
         <a class="btn header-cta" href="https://github.com/NFRohan/ShelfWatch" target="_blank" rel="noopener">GitHub ↗</a>
@@ -204,14 +205,14 @@
 
             <div class="project-showcase__content">
                 <article class="project-showcase__body">
-                    <h2>Overview</h2>
+                    <h2 id="overview">Overview</h2>
                     <p>ShelfWatch is an automated stock auditing platform that utilizes a fine-tuned
                         <strong>YOLO11L</strong> model for product detection. The system is deployed as a robust
                         inference service within a microserviced <strong>AWS EKS</strong> cluster, heavily optimized for
                         low-latency CPU execution at scale.
                     </p>
 
-                    <h2>Core Engineering Highlights</h2>
+                    <h2 id="core-engineering-highlights">Core Engineering Highlights</h2>
 
                     <div class="eng-highlight">
                         <div class="eng-highlight__title">Latency-Optimized INT8 CPU Inference</div>
@@ -262,7 +263,7 @@
                         </p>
                     </div>
 
-                    <h2>Full System Architecture</h2>
+                    <h2 id="full-system-architecture">Full System Architecture</h2>
                     <pre class="mermaid">
 flowchart TB
     Client(["Store Manager / Client API"])

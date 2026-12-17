@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Deskemy | Nayeem Fardin</title>
+    <title>Deskemy: an offline course player in Rust and Slint | Nayeem Fardin</title>
     <meta name="description"
         content="Deskemy: an offline course player rebuilt in Rust and Slint for 2.0, with libmpv drawing into the UI&#x27;s own OpenGL context, a mini player, and signed updates." />
     <meta name="author" content="Nayeem Fardin" />
@@ -22,7 +22,7 @@
             {
                 "@type": "Article",
                 "@id": "https://nayeemfardin.dev/deskemy.html#article",
-                "headline": "Deskemy — An Offline Course Player, Rebuilt for 2.0",
+                "headline": "Deskemy: an offline course player in Rust and Slint",
                 "name": "Deskemy — An Offline Course Player, Rebuilt for 2.0",
                 "description": "Engineering case study of Deskemy, a Windows offline course player whose video pipeline went through three designs: a child window over WebView2, a DirectComposition layer beneath it, and in 2.0 a native Slint interface with libmpv rendering into its own OpenGL context.",
                 "url": "https://nayeemfardin.dev/deskemy.html",
@@ -141,7 +141,7 @@
     </script>
 
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Deskemy | Nayeem Fardin" />
+    <meta property="og:title" content="Deskemy: an offline course player in Rust and Slint" />
     <meta property="og:description"
         content="An offline course player with 52 stars and 343 downloads, rebuilt in Rust and Slint so native video and the interface finally share one OpenGL context." />
     <meta property="og:type" content="article" />
@@ -155,7 +155,7 @@
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Deskemy | Nayeem Fardin" />
+    <meta name="twitter:title" content="Deskemy: an offline course player in Rust and Slint" />
     <meta name="twitter:description"
         content="An offline course player with 52 stars and 343 downloads, rebuilt in Rust and Slint so native video and the interface finally share one OpenGL context." />
     <meta name="twitter:image" content="https://nayeemfardin.dev/og-image.png" />
@@ -193,9 +193,10 @@
       </a>
       <div class="site-nav__menu" id="siteMenu">
         <ul class="site-nav__links">
-          <li><a class="navlink" href="/#work">← all work</a></li>
-          <li><a class="navlink" href="/#about">about</a></li>
-          <li><a class="navlink" href="/#experience">experience</a></li>
+          <li><a class="navlink" href="/">← home</a></li>
+          <li><a class="navlink" href="/platform-security.html">security</a></li>
+          <li><a class="navlink" href="/#work">work</a></li>
+          <li><a class="navlink" href="/blog/">blog</a></li>
           <li><a class="navlink" href="/#contact">contact</a></li>
         </ul>
         <a class="btn header-cta" href="https://github.com/NFRohan/Deskemy" target="_blank" rel="noopener">GitHub ↗</a>
@@ -278,7 +279,7 @@
 
             <div class="project-showcase__content">
                 <article class="project-showcase__body">
-                    <h2>Why This Project Exists</h2>
+                    <h2 id="why-this-project-exists">Why This Project Exists</h2>
                     <p>I had a folder of downloaded video courses and no good way to actually work through them. A
                         generic media player forgets where you were, knows nothing about sections or lectures, and
                         cannot tell you whether you have finished a course. The web players these courses come from
@@ -298,13 +299,13 @@
                         six days, because the bug reports came from people who were not me.
                     </div>
 
-                    <h2>My Role</h2>
+                    <h2 id="my-role">My Role</h2>
                     <p>Solo project, end to end: the Rust core, both front ends, the playback integration, the SQLite
                         schema and search, the installers, the signed update feed, and the release process. The
                         interesting engineering was almost all at the boundaries — between a user interface and a
                         native video surface, and between a media library and the filesystem underneath it.</p>
 
-                    <h2>Architecture</h2>
+                    <h2 id="architecture">Architecture</h2>
                     <p>Since 2.0, Deskemy is a single native Rust application. The interface is built in
                         <strong>Slint</strong>, rendered by Skia over OpenGL. Underneath it sits a platform- and
                         UI-agnostic core crate that owns the database, the importer, configuration, backups, and the
@@ -412,7 +413,7 @@ flowchart LR
                             lecture's resources directly beneath it.</figcaption>
                     </figure>
 
-                    <h2>Engineering Highlights</h2>
+                    <h2 id="engineering-highlights">Engineering Highlights</h2>
 
                     <div class="eng-highlight">
                         <div class="eng-highlight__title">1. Native playback: libmpv over FFI, not an HTML5 video tag
@@ -517,7 +518,7 @@ flowchart LR
                             the release page instead of self-updating.</p>
                     </div>
 
-                    <h2>Study Tools</h2>
+                    <h2 id="study-tools">Study Tools</h2>
                     <p>Beyond playback, the app tracks the things that make a course feel finishable. Continue
                         Watching resumes the exact lecture. Resources such as exercise PDFs and project folders sit
                         under the lecture they belong to and can be ticked off, and autoplay can optionally stop at a
@@ -568,14 +569,14 @@ flowchart LR
                         </figure>
                     </div>
 
-                    <h2>Privacy By Construction</h2>
+                    <h2 id="privacy-by-construction">Privacy By Construction</h2>
                     <p>There are no accounts, no telemetry, and no network requests for your content. The library,
                         progress, bookmarks and stats exist only in a local database, and the app works entirely
                         offline. The single request it makes is the update check: it reads the latest release's
                         manifest from GitHub, downloads nothing unless you click <strong>Update</strong>, and installs
                         nothing that fails signature verification.</p>
 
-                    <h2>Tradeoffs And Honest Limits</h2>
+                    <h2 id="tradeoffs-and-honest-limits">Tradeoffs And Honest Limits</h2>
                     <p>2.0 is released for Windows only. The Linux build compiles and passes its tests in CI on Ubuntu
                         against the system libmpv, including an offscreen render, but it will not ship until it has
                         been run on real hardware under X11 and Wayland with hardware decoding. macOS is a genuine
@@ -594,7 +595,7 @@ flowchart LR
                         not searchable by speech. And community translations are maintained as separate projects, so
                         they can trail a release.</p>
 
-                    <h2>What This Demonstrates</h2>
+                    <h2 id="what-this-demonstrates">What This Demonstrates</h2>
                     <p>This is the project where I had to be most careful at the seams between an application and the
                         operating system: loading a C library at runtime, getting native video and an interface to share
                         a screen without fighting, and deciding what identity means for a file that can move. It is also

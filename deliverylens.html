@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DeliveryLens | Nayeem Fardin</title>
+    <title>DeliveryLens: an AI assistant that never carries a number | Nayeem Fardin</title>
     <meta name="description"
         content="DeliveryLens: an AI delivery assistant where 16 typed tools run SQL so the model never carries a number, with hybrid retrieval and cross-encoder reranking." />
     <meta name="author" content="Nayeem Fardin" />
@@ -22,7 +22,7 @@
             {
                 "@type": "Article",
                 "@id": "https://nayeemfardin.dev/deliverylens.html#article",
-                "headline": "DeliveryLens — An AI Assistant That Never Carries a Number",
+                "headline": "DeliveryLens: an AI assistant that never carries a number",
                 "name": "DeliveryLens — An AI Assistant That Never Carries a Number",
                 "description": "Engineering case study of an AI delivery-intelligence assistant built on Next.js 16 and Neon Postgres, where 16 typed tools produce every measured number from SQL, a view builder renders charts from the same JSON with no model involved, and hybrid retrieval with cross-encoder reranking degrades to a diversity fallback.",
                 "url": "https://nayeemfardin.dev/deliverylens.html",
@@ -93,7 +93,7 @@
     </script>
 
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="DeliveryLens | Nayeem Fardin" />
+    <meta property="og:title" content="DeliveryLens: an AI assistant that never carries a number" />
     <meta property="og:description"
         content="An AI delivery-intelligence assistant where the model writes the prose but never carries a number: 16 typed tools, SQL for every measurement, hybrid retrieval with a reranker that fails safe." />
     <meta property="og:type" content="article" />
@@ -107,7 +107,7 @@
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="DeliveryLens | Nayeem Fardin" />
+    <meta name="twitter:title" content="DeliveryLens: an AI assistant that never carries a number" />
     <meta name="twitter:description"
         content="An AI delivery-intelligence assistant where the model writes the prose but never carries a number: 16 typed tools, SQL for every measurement, hybrid retrieval with a reranker that fails safe." />
     <meta name="twitter:image" content="https://nayeemfardin.dev/og-image.png" />
@@ -145,9 +145,10 @@
       </a>
       <div class="site-nav__menu" id="siteMenu">
         <ul class="site-nav__links">
-          <li><a class="navlink" href="/#work">← all work</a></li>
-          <li><a class="navlink" href="/#about">about</a></li>
-          <li><a class="navlink" href="/#experience">experience</a></li>
+          <li><a class="navlink" href="/">← home</a></li>
+          <li><a class="navlink" href="/platform-security.html">security</a></li>
+          <li><a class="navlink" href="/#work">work</a></li>
+          <li><a class="navlink" href="/blog/">blog</a></li>
           <li><a class="navlink" href="/#contact">contact</a></li>
         </ul>
         <a class="btn header-cta" href="https://github.com/NFRohan/DeliveryLens" target="_blank" rel="noopener">GitHub ↗</a>
@@ -220,7 +221,7 @@
 
             <div class="project-showcase__content">
                 <article class="project-showcase__body">
-                    <h2>Why This Project Exists</h2>
+                    <h2 id="why-this-project-exists">Why This Project Exists</h2>
                     <p>Delivery questions are annoying to answer because the truth is spread across systems. Commit
                         and pull-request activity lives in GitHub. Tasks and due dates live in a task tracker. The
                         reasoning — why a decision was made, what the stated risks are — lives in documents nobody
@@ -239,7 +240,7 @@
                         not. That single failure produced the main rule in the codebase.
                     </div>
 
-                    <h2>The Rule: The Model Writes The Text, Never The Number</h2>
+                    <h2 id="the-rule-the-model-writes-the">The Rule: The Model Writes The Text, Never The Number</h2>
                     <p>Every tool result goes to two places. One copy goes to the model, which writes the prose. The
                         other goes to a view builder that renders charts and tables straight from that same JSON,
                         with no model in the path.</p>
@@ -257,7 +258,7 @@ flowchart LR
                     <p>This is what makes a small model good enough. It has to pick the right tool and explain what
                         the result means. It never has to be trusted with arithmetic.</p>
 
-                    <h2>Architecture</h2>
+                    <h2 id="architecture">Architecture</h2>
                     <p>Data flows one way: external services into the database, database into the answer. Two
                         reasons that matters. One question can need several database lookups, and doing that against
                         live APIs would be slow and would burn through GitHub's hourly rate limit. And a tool result
@@ -289,7 +290,7 @@ flowchart TD
     VIEW -->|"charts, tables"| UI
                     </pre>
 
-                    <h2>How A Question Turns Into An Answer</h2>
+                    <h2 id="how-a-question-turns-into-an">How A Question Turns Into An Answer</h2>
                     <p>A status question runs about three rounds and two tool calls, roughly six seconds end to end.
                         The model is told to always resolve a name before measuring anything, because people ask
                         about "the retail thing" and that has to map to a real project row first.</p>
@@ -329,7 +330,7 @@ sequenceDiagram
                         the new message and a conversation id. The server reads earlier turns from the database, so
                         refreshing resumes the thread and a client cannot rewrite what was already said.</p>
 
-                    <h2>Engineering Highlights</h2>
+                    <h2 id="engineering-highlights">Engineering Highlights</h2>
 
                     <div class="eng-highlight">
                         <div class="eng-highlight__title">1. Measurements and documents are kept apart on purpose
@@ -434,7 +435,7 @@ flowchart LR
                             confirming they are rejected.</p>
                     </div>
 
-                    <h2>The Agent Loop</h2>
+                    <h2 id="the-agent-loop">The Agent Loop</h2>
                     <pre class="mermaid">
 flowchart TD
     S["Start: system prompt plus question"] --> R["Send to the model"]
@@ -484,7 +485,7 @@ flowchart TD
                             user delete this?" found both immediately.</p>
                     </div>
 
-                    <h2>Tradeoffs And Honest Limits</h2>
+                    <h2 id="tradeoffs-and-honest-limits">Tradeoffs And Honest Limits</h2>
                     <p>Answers are only as fresh as the last sync. That is the deliberate cost of not calling the
                         live APIs at question time, and it is why every result carries a <code>provenance</code> block
                         saying when each source was last copied — a stale answer should announce itself rather than
@@ -496,7 +497,7 @@ flowchart TD
                         signal about a team's habits, not about the quality of their work, and the assistant is
                         careful not to present it as the latter.</p>
 
-                    <h2>What This Demonstrates</h2>
+                    <h2 id="what-this-demonstrates">What This Demonstrates</h2>
                     <p>The interesting work here was not wiring up an LLM — it was deciding what the LLM is not
                         allowed to do. Keeping every number on a path the model cannot touch, making each aggregate
                         carry its own denominator, refusing to rank incomparable roles together, and giving the

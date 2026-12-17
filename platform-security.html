@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Platform &amp; Security Work | Nayeem Fardin</title>
+  <title>Cloud security audits, LLMjacking RCA and cost forensics | Nayeem Fardin</title>
   <meta name="description"
-    content="How Nayeem Fardin works on platform engineering and cloud security: read-only AWS and GCP security audits, an LLMjacking incident traced to a leaked key, BigQuery cost forensics, a duplicated billing day, and a CRM go-live. Anonymised client work." />
+    content="Read-only AWS and GCP security audits, an LLMjacking incident traced to a leaked key, BigQuery cost forensics and a duplicated billing day. Anonymised client work." />
   <meta name="author" content="Nayeem Fardin" />
   <meta name="keywords"
     content="cloud security audit, AWS security audit, GCP security review, LLMjacking, Vertex AI incident, root cause analysis, BigQuery cost optimization, clustering, FinOps, billing anomaly, incident response, platform engineering, Nayeem Fardin" />
@@ -21,7 +21,7 @@
       {
         "@type": "Article",
         "@id": "https://nayeemfardin.dev/platform-security.html#article",
-        "headline": "Platform & Security Work — audits, incidents and cost forensics",
+        "headline": "Cloud security audits, LLMjacking RCA and cost forensics",
         "description": "Anonymised write-up of platform engineering and cloud security work across AWS and Google Cloud: read-only security audits, an LLMjacking incident RCA, BigQuery cost forensics, a duplicated billing day, and a production CRM rollout.",
         "url": "https://nayeemfardin.dev/platform-security.html",
         "mainEntityOfPage": "https://nayeemfardin.dev/platform-security.html",
@@ -38,15 +38,14 @@
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nayeemfardin.dev/" },
-          { "@type": "ListItem", "position": 2, "name": "Platform & Security", "item": "https://nayeemfardin.dev/#security" },
-          { "@type": "ListItem", "position": 3, "name": "Write-up" }
+          { "@type": "ListItem", "position": 2, "name": "Platform & Security Work" }
         ]
       }
     ]
   }
   </script>
 
-  <meta property="og:title" content="Platform &amp; Security Work | Nayeem Fardin" />
+  <meta property="og:title" content="Cloud security audits, LLMjacking RCA and cost forensics" />
   <meta property="og:description"
     content="Read-only cloud security audits, an LLMjacking incident traced to a leaked key, query-cost forensics and a duplicated billing day. Anonymised client work." />
   <meta property="og:type" content="article" />
@@ -58,7 +57,7 @@
   <meta property="og:site_name" content="Nayeem Fardin" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Platform &amp; Security Work | Nayeem Fardin" />
+  <meta name="twitter:title" content="Cloud security audits, LLMjacking RCA and cost forensics" />
   <meta name="twitter:description"
     content="Read-only cloud security audits, an LLMjacking incident RCA, query-cost forensics and a duplicated billing day." />
   <meta name="twitter:image" content="https://nayeemfardin.dev/og-image.png" />
@@ -92,9 +91,9 @@
       </a>
       <div class="site-nav__menu" id="siteMenu">
         <ul class="site-nav__links">
-          <li><a class="navlink" href="/#security">← back</a></li>
-          <li><a class="navlink" href="/#about">about</a></li>
-          <li><a class="navlink" href="/#experience">experience</a></li>
+          <li><a class="navlink" href="/">← home</a></li>
+          <li><a class="navlink" href="/platform-security.html">security</a></li>
+          <li><a class="navlink" href="/#work">work</a></li>
           <li><a class="navlink" href="/blog/">blog</a></li>
           <li><a class="navlink" href="/#contact">contact</a></li>
         </ul>
@@ -383,6 +382,8 @@
 
           <h2 id="patterns">The patterns underneath</h2>
           <ul>
+            <li><strong>Run it like production, even at home.</strong> The same habits, pinned images, least
+              privilege and restores that are actually tested, run my <a href="/homelab.html">homelab</a>.</li>
             <li><strong>Long-lived keys are the common thread.</strong> The incident key was seven years old, and the
               audits found the same pattern again and again, often in active use from outside the cloud.</li>
             <li><strong>Evidence before conclusions.</strong> Every report here can be reproduced from the queries, logs

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PixTools | Nayeem Fardin</title>
+    <title>PixTools: distributed image processing on AWS K3s | Nayeem Fardin</title>
     <meta name="description"
         content="PixTools: a distributed image-processing platform with a Go API edge, Celery workers on RabbitMQ, KEDA autoscaling, and Terraform-provisioned K3s on AWS Spot." />
     <meta name="author" content="Nayeem Fardin" />
@@ -21,7 +21,7 @@
             {
                 "@type": "Article",
                 "@id": "https://nayeemfardin.dev/pixtools.html#article",
-                "headline": "PixTools — Distributed Image Processing Platform",
+                "headline": "PixTools: distributed image processing on AWS K3s",
                 "name": "PixTools — Distributed Image Processing Platform",
                 "description": "Engineering case study of a distributed image-processing platform: a Go API edge, Celery workers on RabbitMQ, KEDA queue-based autoscaling, and a Terraform-provisioned K3s cluster on AWS Spot instances.",
                 "url": "https://nayeemfardin.dev/pixtools.html",
@@ -92,7 +92,7 @@
     </script>
 
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="PixTools | Nayeem Fardin" />
+    <meta property="og:title" content="PixTools: distributed image processing on AWS K3s" />
     <meta property="og:description" content="Distributed image processing on AWS: a Go API edge feeding Celery workers over RabbitMQ, KEDA queue-based autoscaling, and a Terraform-managed K3s cluster on Spot instances, built to survive node reclaims." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://nayeemfardin.dev/pixtools.html" />
@@ -105,7 +105,7 @@
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="PixTools | Nayeem Fardin" />
+    <meta name="twitter:title" content="PixTools: distributed image processing on AWS K3s" />
     <meta name="twitter:description" content="Distributed image processing on AWS: a Go API edge feeding Celery workers over RabbitMQ, KEDA queue-based autoscaling, and a Terraform-managed K3s cluster on Spot instances, built to survive node reclaims." />
     <meta name="twitter:image" content="https://nayeemfardin.dev/og-image.png" />
     <meta name="twitter:image:alt" content="PixTools — engineering case study by Nayeem Fardin" />
@@ -144,9 +144,10 @@
       </a>
       <div class="site-nav__menu" id="siteMenu">
         <ul class="site-nav__links">
-          <li><a class="navlink" href="/#work">← all work</a></li>
-          <li><a class="navlink" href="/#about">about</a></li>
-          <li><a class="navlink" href="/#experience">experience</a></li>
+          <li><a class="navlink" href="/">← home</a></li>
+          <li><a class="navlink" href="/platform-security.html">security</a></li>
+          <li><a class="navlink" href="/#work">work</a></li>
+          <li><a class="navlink" href="/blog/">blog</a></li>
           <li><a class="navlink" href="/#contact">contact</a></li>
         </ul>
         <a class="btn header-cta" href="https://github.com/NFRohan/PixTools" target="_blank" rel="noopener">GitHub ↗</a>
@@ -204,7 +205,7 @@
 
             <div class="project-showcase__content">
                 <article class="project-showcase__body">
-                    <h2>Overview</h2>
+                    <h2 id="overview">Overview</h2>
                     <p>PixTools is a production-grade, distributed asynchronous image-processing system. Users upload
                         images, choose operations (format conversion, DnCNN denoising, EXIF extraction), and receive
                         outputs asynchronously when background processing completes.</p>
@@ -215,7 +216,7 @@
                         pipeline orchestration, image processing, ML inference, metadata extraction, and archive
                         generation.</p>
 
-                    <h2>The Scale-Up Struggle & Engineering Highlights</h2>
+                    <h2 id="the-scale-up-struggle-engineering-highlights">The Scale-Up Struggle & Engineering Highlights</h2>
                     <p>This system wasn't just deployed; it was architected to survive network drops, EC2 terminations,
                         and infrastructure drift. Here are the real-world engineering challenges solved:</p>
 
@@ -356,7 +357,7 @@
                         </p>
                     </div>
 
-                    <h2>Production Stress Test Results</h2>
+                    <h2 id="production-stress-test-results">Production Stress Test Results</h2>
                     <p>A formal in-region (<code>us-east-1</code>) performance suite replaced ad-hoc stress runs.
                         Temporary EC2 load-generator, orchestrated scenario matrix, pre/post cluster snapshots, and
                         runtime log collection across all components.</p>
@@ -406,7 +407,7 @@
                         confirming the need for dedicated ML capacity. Scale ceilings (<code>max=3</code>) are the
                         hard bottleneck — raising them is the highest-impact remediation.</p>
 
-                    <h2>Architecture</h2>
+                    <h2 id="architecture">Architecture</h2>
                     <pre class="mermaid">
 flowchart TD
   subgraph AWS["AWS Cloud"]
@@ -469,7 +470,7 @@ flowchart TD
   CA -.->|Scales Workload ASG| WorkloadNode
                     </pre>
 
-                    <h2>Runtime Topology</h2>
+                    <h2 id="runtime-topology">Runtime Topology</h2>
                     <ul>
                         <li><strong>Ingress & API:</strong> AWS ALB Controller routing to K3s Pods running the Go HTTP
                             edge. Go handles validation, S3 uploads, Postgres writes, and AMQP publishing.</li>

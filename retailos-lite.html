@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RetailOS Lite | Nayeem Fardin</title>
+    <title>RetailOS Lite: an AI-native retail execution platform | Nayeem Fardin</title>
     <meta name="description"
         content="RetailOS Lite: an AI-native retail execution platform with async YOLO shelf analysis, a five-signal fraud engine, a RAG assistant, and offline sync." />
     <meta name="author" content="Nayeem Fardin" />
@@ -21,7 +21,7 @@
             {
                 "@type": "Article",
                 "@id": "https://nayeemfardin.dev/retailos-lite.html#article",
-                "headline": "RetailOS Lite - AI-Native Retail Execution System",
+                "headline": "RetailOS Lite: an AI-native retail execution platform",
                 "name": "RetailOS Lite - AI-Native Retail Execution System",
                 "description": "Engineering case study of a full-stack retail execution platform with async AI shelf analysis, fraud detection, governed outlet master data, RAG assistant, offline sync, and production-shaped observability.",
                 "url": "https://nayeemfardin.dev/retailos-lite.html",
@@ -91,7 +91,7 @@
     }
     </script>
 
-    <meta property="og:title" content="RetailOS Lite | Nayeem Fardin" />
+    <meta property="og:title" content="RetailOS Lite: an AI-native retail execution platform" />
     <meta property="og:description"
         content="A 72-hour AI-native retail execution sprint turned into a production-shaped system with queues, fraud, RAG, offline sync, and observability." />
     <meta property="og:type" content="article" />
@@ -105,7 +105,7 @@
     <meta property="og:image:alt" content="RetailOS Lite — engineering case study by Nayeem Fardin" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="RetailOS Lite | Nayeem Fardin" />
+    <meta name="twitter:title" content="RetailOS Lite: an AI-native retail execution platform" />
     <meta name="twitter:description"
         content="AI-native retail execution case study: async shelf analysis, fraud detection, governed outlet data, RAG, offline sync, and ops tooling." />
     <meta name="twitter:image"
@@ -142,9 +142,10 @@
       </a>
       <div class="site-nav__menu" id="siteMenu">
         <ul class="site-nav__links">
-          <li><a class="navlink" href="/#work">← all work</a></li>
-          <li><a class="navlink" href="/#about">about</a></li>
-          <li><a class="navlink" href="/#experience">experience</a></li>
+          <li><a class="navlink" href="/">← home</a></li>
+          <li><a class="navlink" href="/platform-security.html">security</a></li>
+          <li><a class="navlink" href="/#work">work</a></li>
+          <li><a class="navlink" href="/blog/">blog</a></li>
           <li><a class="navlink" href="/#contact">contact</a></li>
         </ul>
         <a class="btn header-cta" href="https://github.com/NFRohan/RetailOS-Lite" target="_blank" rel="noopener">GitHub ↗</a>
@@ -224,7 +225,7 @@
 
             <div class="project-showcase__content">
                 <article class="project-showcase__body">
-                    <h2>Why This Project Exists</h2>
+                    <h2 id="why-this-project-exists">Why This Project Exists</h2>
                     <p>RetailOS Lite was built for a rapid internship assessment: design and ship a mini
                         AI-native retail execution workflow in 72 hours. The mandatory scope sounded simple on paper:
                         store visits, shelf image upload, AI shelf analysis, supervisor summary, dashboard, and at
@@ -244,7 +245,7 @@
                         AI-native engineering, and operational maturity.
                     </div>
 
-                    <h2>My Role</h2>
+                    <h2 id="my-role">My Role</h2>
                     <p>I worked across the backend, AI pipeline, worker architecture, fraud detection, RAG assistant,
                         observability, deployment, and production hardening. The frontend was collaborative, but my
                         main contribution was turning the product brief into a system that could be debugged, extended,
@@ -268,7 +269,7 @@
                         </div>
                     </div>
 
-                    <h2>System Architecture</h2>
+                    <h2 id="system-architecture">System Architecture</h2>
                     <p>The most important design decision was to keep the request path thin. Next.js owns user-facing
                         workflows and orchestration, but all expensive or failure-prone work runs in a worker or AI
                         service. That keeps rep submissions responsive and makes every heavy stage observable.</p>
@@ -309,7 +310,7 @@ flowchart TB
   Prom --> Grafana[Grafana / Loki / Tempo]
                     </pre>
 
-                    <h2>Core Workflow</h2>
+                    <h2 id="core-workflow">Core Workflow</h2>
                     <p>The workflow is intentionally shaped like a real field execution product: a rep can work under
                         unreliable network conditions, the worker does the expensive analysis, and the supervisor sees
                         an inspectable decision trail rather than a magic AI label.</p>
@@ -333,7 +334,7 @@ flowchart TB
                             timelines, and assistant answers all read from persisted state.</li>
                     </ol>
 
-                    <h2>Product Walkthrough</h2>
+                    <h2 id="product-walkthrough">Product Walkthrough</h2>
                     <p>The screenshots below show the parts that matter most in a live evaluation: a fast rep workflow,
                         inspectable AI reports, governed outlet creation, assistant-backed insights, and operational
                         telemetry for the async pipeline.</p>
@@ -401,7 +402,7 @@ flowchart TB
                         </figure>
                     </div>
 
-                    <h2>Engineering Deep Dives</h2>
+                    <h2 id="engineering-deep-dives">Engineering Deep Dives</h2>
 
                     <div class="eng-highlight">
                         <div class="eng-highlight__title">1. Async AI Pipeline: no AI in the request path</div>
@@ -516,7 +517,7 @@ flowchart TB
                             engineering details that turn "it works on my laptop" into "this could survive a pilot."</p>
                     </div>
 
-                    <h2>Runtime Pipeline</h2>
+                    <h2 id="runtime-pipeline">Runtime Pipeline</h2>
                     <pre class="mermaid">
 sequenceDiagram
   autonumber
@@ -544,7 +545,7 @@ sequenceDiagram
   Sup->>Web: Review dashboard, visit detail, assistant, ops timeline
                     </pre>
 
-                    <h2>What I Would Defend In A Code Review</h2>
+                    <h2 id="what-i-would-defend-in-a">What I Would Defend In A Code Review</h2>
                     <div class="decision-grid">
                         <div class="decision-card">
                             <h3>Use queues for AI</h3>
@@ -568,7 +569,7 @@ sequenceDiagram
                         </div>
                     </div>
 
-                    <h2>Representative Code Paths</h2>
+                    <h2 id="representative-code-paths">Representative Code Paths</h2>
                     <p>If I were reviewing this project with an engineer, these are the files I would start with. They
                         show the architecture more clearly than a screenshot can.</p>
                     <ul class="code-path-list">
@@ -582,7 +583,7 @@ sequenceDiagram
                         <li><code>lib/storage.ts</code> - local/S3-compatible upload abstraction</li>
                     </ul>
 
-                    <h2>Tradeoffs And Honest Limits</h2>
+                    <h2 id="tradeoffs-and-honest-limits">Tradeoffs And Honest Limits</h2>
                     <p>The system is intentionally local-first for demo reliability, not cloud-deployed yet. YOLO
                         accuracy depends on the small training dataset, so OpenAI is used for POSM and shelf-quality
                         reasoning rather than pretending YOLO can solve classes it never learned. Blur detection was
@@ -594,7 +595,7 @@ sequenceDiagram
                         proper CI/CD path. The current architecture isolates those changes: storage, AI inference,
                         queueing, and observability are already behind explicit boundaries.</p>
 
-                    <h2>What This Demonstrates</h2>
+                    <h2 id="what-this-demonstrates">What This Demonstrates</h2>
                     <p>RetailOS Lite is the project where I most clearly demonstrated the kind of engineering I want to
                         keep doing: moving quickly without making a toy, using AI as a system component instead of a
                         buzzword, and caring about the operational details that make software trustworthy after the demo

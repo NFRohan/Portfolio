@@ -5,9 +5,10 @@
 - **Site:** https://nayeemfardin.dev/
 - **Email:** nayeemfardin00@gmail.com
 - **GitHub:** https://github.com/NFRohan
-- **LinkedIn:** https://www.linkedin.com/in/nayeem-fardin-bb902a202/
+- **LinkedIn:** https://www.linkedin.com/in/nayeemfardin/
 - **Resume (PDF):** https://nayeemfardin.dev/resume.pdf
-- **Location:** Bangladesh
+- **Location:** Dhaka, Bangladesh
+- **Also known as:** NFRohan (GitHub)
 - **Current role:** Junior Software Engineer, Intelligent Machines (since October 2026)
 - **Open to:** project collaborations and open-source work
 
@@ -17,7 +18,7 @@ Platform and cloud security engineering: identity and credential hygiene, audit 
 
 ## Platform and security work (client work, anonymised)
 
-Full write-up: [Platform & Security](https://nayeemfardin.dev/platform-security.html). Client names, account identifiers and vulnerability details are deliberately omitted.
+Full write-up: [Platform & Security](https://nayeemfardin.dev/platform-security.html). Sections: [audits](https://nayeemfardin.dev/platform-security.html#audits), [LLMjacking RCA](https://nayeemfardin.dev/platform-security.html#llmjacking), [BigQuery cost forensics](https://nayeemfardin.dev/platform-security.html#bigquery), [duplicated billing day](https://nayeemfardin.dev/platform-security.html#billing), [CRM go-live](https://nayeemfardin.dev/platform-security.html#rollout). Client names, account identifiers and vulnerability details are deliberately omitted.
 
 - **Cloud security audits (AWS + Google Cloud).** Read-only configuration and activity audits of a production estate split across both clouds: 44 findings across the two reports, 17 AWS regions swept, Prowler (CIS AWS Foundations 5.0 and AWS Foundational Security Best Practices, 1,637 checks) used to corroborate a manual review. Benchmark failures are consolidated by root cause and remediation owner, every failed check is assigned to a finding or explicitly excluded with a reason, and the report is generated from the retained evidence. Safety controls: read-only managed policies only, no connections to workload endpoints, no application data or secret values read, no port scans, service connections or credential tests, API calls paced 0.25–0.6 seconds apart. Critical findings get a separate threat-modelled report: likelihood × impact scoring with defined levels, the threat actor able to exploit each one, MITRE ATT&CK / CWE / ISO 27001 mapping, an explicit "deliberately not done" list with confidence levels, re-verification against live configuration on the day of delivery, and low-risk urgent steps with immediate rollback.
 - **LLMjacking incident and RCA (Google Cloud).** Unexplained AI-model spend in a project with no AI usage. Request metrics by credential traced 100% of calls to one service account; a denied quota-change attempt in the Admin Activity audit log named the exact key (created in 2019, never rotated), the caller IP and a python-requests user agent. Calls fanned out across six regions to evade rate limits. Root cause: a leaked long-lived key, plus the fact that the basic Viewer role grants model prediction, so "read-only" identities could run AI models. Rewrote an earlier RCA that had blamed the wrong account, and swept all other credentials for attacker activity.
@@ -29,8 +30,8 @@ Full write-up: [Platform & Security](https://nayeemfardin.dev/platform-security.
 
 Feed: https://nayeemfardin.dev/feed.xml
 
-- [Keep credentials away from the LLM](https://nayeemfardin.dev/blog/keep-credentials-away-from-the-llm.html) (2026-12-16): Why commercial AI SRE, AI SOC and CNAPP agents are a poor fit for small read-only cloud audits, why "read-only" must be enforced by IAM rather than MCP flags or model behaviour (prompt injection through cloud logs hijacked several frontier models at rates above 50% in the LogJack study), and a five-layer design: a pinned collector holding the only metadata-only credentials, a findings store, a credential-less LLM over narrow typed tools with schema-validated output, and human-applied fixes. Covers integrity attacks via tags, ~15-minute detection by polling CloudTrail LookupEvents and GCP audit logs without deploying anything, and the ownership mechanics (stable IDs, owners, idempotent tickets, expiring exceptions, monthly deltas) that get findings fixed.
-- [GCP's Viewer role can download your Cloud Functions' source](https://nayeemfardin.dev/blog/gcp-viewer-reads-function-source.html) (2026-12-16): Google's 1st-gen Cloud Functions IAM docs say basic Viewer cannot view source code, but roles/viewer includes cloudfunctions.functions.sourceCodeGet and a Viewer-only account downloaded function source (observed 2026-12-13). Secrets embedded in function code therefore become available to every Viewer, which can amount to privilege escalation. Includes read-only gcloud commands to check a project and remediation steps.
+- [Keep cloud credentials away from the LLM](https://nayeemfardin.dev/blog/keep-credentials-away-from-the-llm.html) (2026-12-16, updated 2026-12-17): Why commercial AI SRE, AI SOC and CNAPP agents are a poor fit for small read-only cloud audits, why "read-only" must be enforced by IAM rather than MCP flags or model behaviour (prompt injection through cloud logs hijacked several frontier models at rates above 50% in the LogJack study), and a five-layer design: a pinned collector holding the only metadata-only credentials, a findings store, a credential-less LLM over narrow typed tools with schema-validated output, and human-applied fixes. Covers integrity attacks via tags, ~15-minute detection by polling CloudTrail LookupEvents and GCP audit logs without deploying anything, and the ownership mechanics (stable IDs, owners, idempotent tickets, expiring exceptions, monthly deltas) that get findings fixed.
+- [GCP's basic Viewer role can download Cloud Functions source code](https://nayeemfardin.dev/blog/gcp-viewer-reads-function-source.html) (2026-12-16, updated 2026-12-17): Google's 1st-gen Cloud Functions IAM docs say basic Viewer cannot view source code, but roles/viewer includes cloudfunctions.functions.sourceCodeGet and a Viewer-only account downloaded function source (observed 2026-12-13). Secrets embedded in function code therefore become available to every Viewer, which can amount to privilege escalation. Includes read-only gcloud commands to check a project and remediation steps.
 
 ## Currently
 
@@ -56,7 +57,7 @@ Platform engineering and cloud security on AWS and Google Cloud: security auditi
 ## Experience
 
 - **Junior Software Engineer — Intelligent Machines** (October 2026 – present). Promoted from the internship below. Platform engineering and cloud security across AWS and Google Cloud for enterprise clients — security audits, incident response and RCAs, cost investigations — alongside full-stack delivery. Acting rollout lead for a ~200-user, six-branch CRM go-live.
-- **AI Native Engineering Intern — Intelligent Machines** (June 2026 – September 2026, completed). Built production-grade AI-native systems across computer vision, document intelligence, and enterprise integration pipelines for trade marketing and distribution platforms. Intelligent Machines ships 59 production systems across 16 enterprise clients in 6 countries, including Unilever, bKash, and Banglalink.
+- **AI Native Engineering Intern — Intelligent Machines** (June 2026 – September 2026, completed). Built production-grade AI-native systems across computer vision, document intelligence, and enterprise integration pipelines for trade marketing and distribution platforms. Intelligent Machines ships 59 production systems across 16 enterprise clients in 6 countries.
 - **CyberSecurity Intern — Backdoor Private Limited** (October 2025). Digital forensics recovery of deleted artifacts with FTK Imager and Autopsy; security assessments of Android apps with MobSF and web platforms with Burp Suite and SQLMap.
 
 ## Education

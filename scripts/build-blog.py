@@ -15,38 +15,59 @@ POSTS = [
     {
         "slug": "keep-credentials-away-from-the-llm",
         "body": "keep-credentials-away-from-the-llm.body.html",
-        "title": "Keep credentials away from the LLM",
+        "title": "Keep cloud credentials away from the LLM",
+        "seo_title": "AI cloud security audits: keep credentials away from the LLM",
         "kicker": "AI + cloud security",
         "date": "2026-12-16",
-        "subtitle": "Why I would not point an AI agent at a cloud account to audit it, and the design I would build instead: a deterministic collector with the only credentials, and a model with none.",
-        "description": "Why AI agents are a poor fit for read-only cloud security audits, and a safer design: a credential-holding collector, a credential-less LLM over snapshots, defences against prompt injection through cloud logs and tags, and findings that actually get fixed.",
-        "og": "AI agents, read-only cloud audits and prompt injection through logs: why the credential, not the model, has to be the control, and the five-layer design I would build instead.",
-        "keywords": "AI security agent, cloud security audit, prompt injection, LogJack, MCP security, read-only IAM, Prowler, Firebase security, CSPM, LLM triage, Nayeem Fardin",
+        "updated": "2026-12-17",
+        "subtitle": "Should an AI agent audit your cloud account? Mostly no. The design I would build instead: deterministic code holds the only credentials, and the model works from a snapshot.",
+        "description": "Prompt injection through cloud logs makes AI audit agents risky. A safer design: a collector holds the only read-only credentials and the LLM holds none.",
+        "og": "Should an AI agent audit your cloud? Not with credentials. A collector holds the only read-only access, and the LLM writes the report from a snapshot.",
+        "keywords": "AI cloud security audit, AI security agent, credential-less LLM, prompt injection cloud logs, LogJack, MCP security, read-only IAM, Prowler, Firebase security audit, CSPM, LLM triage, Nayeem Fardin",
         "about": ["Cloud Security", "AI Security", "Prompt Injection", "Security Automation"],
-        "tags": ["AWS", "Google Cloud", "Firebase", "Prowler", "MCP", "LLMs"],
-        "toc": [("market", "The products solve a different problem"), ("readonly", "Read-only flags fail. IAM holds."),
-                ("injection", "Injection through cloud data"), ("design", "The design: five layers"),
-                ("integrity", "The leftover risk is integrity"), ("polling", "Detection without deploying"),
-                ("fixed", "What gets findings fixed"), ("build", "Build it thin"), ("conclusion", "The question dissolves")],
-        "og_title": "Keep credentials<br/>away from<br/>the LLM<span>.</span>",
-        "og_sub": "Read-only cloud audits, AI agents, and why the credential is the control.",
+        "tags": ["AWS", "Google Cloud", "Firebase", "Prompt injection", "MCP", "LLMs"],
+        "toc": [("market", "Why not buy an agent?"), ("readonly", "Is a read-only flag enough?"),
+                ("injection", "Injection through cloud logs"), ("design", "The design: five layers"),
+                ("integrity", "What a hijacked model can do"), ("polling", "Detection between audits"),
+                ("fixed", "What gets findings fixed?"), ("build", "Build it thin"),
+                ("conclusion", "Should an AI agent audit your cloud?")],
+        "og_title": "Keep cloud<br/>credentials away<br/>from the LLM<span>.</span>",
+        "og_sub": "AI agents and read-only cloud audits: the credential is the control.",
+        "faq": [
+            ["Should an AI agent audit a cloud account?",
+             "Not with credentials. Deterministic code should hold the only cloud credentials and decide which findings exist. An LLM can then triage and write the report from a snapshot, with no cloud access of its own."],
+            ["Can prompt injection reach an AI agent through cloud logs?",
+             "Yes. In the LogJack study (arXiv 2604.15368), payloads planted in cloud logs hijacked agents holding CLI and shell tools at rates from 0.0% to 86.2% depending on the model. The sample is small, so a low rate is not immunity."],
+            ["What is a credential-less LLM audit design?",
+             "It is a design where deterministic code holds the only cloud credentials and the model works from a snapshot. If injected text hijacks the model, it can distort a report but cannot change the cloud."],
+        ],
     },
     {
         "slug": "gcp-viewer-reads-function-source",
         "body": "gcp-viewer-reads-function-source.body.html",
-        "title": "GCP's Viewer role can download your Cloud Functions' source",
+        "title": "GCP's basic Viewer role can download Cloud Functions source code",
+        "seo_title": "GCP Viewer role can download Cloud Functions source code",
         "kicker": "Google Cloud IAM",
         "date": "2026-12-16",
-        "subtitle": "The docs say basic Viewer cannot see function source code. The role definition says it can, and so did a Viewer-only account. Why that matters, and how to check your own projects.",
-        "description": "Google Cloud's basic Viewer role includes cloudfunctions.functions.sourceCodeGet, despite documentation saying Viewer cannot view function source. Why that turns secrets in function code into a privilege escalation, and gcloud commands to check your projects.",
-        "og": "Docs say basic Viewer can't see Cloud Functions source. roles/viewer includes sourceCodeGet, and a Viewer-only account downloaded it. Here's why that matters and how to check.",
-        "keywords": "GCP Viewer role, roles/viewer, cloudfunctions.functions.sourceCodeGet, Cloud Functions source code, GCP IAM, privilege escalation, service account keys, Google Cloud security, Nayeem Fardin",
+        "updated": "2026-12-17",
+        "subtitle": "The docs say basic Viewer cannot see function source code. The role definition says it can, and a Viewer-only identity downloaded it. Why that matters, and how to check your own projects.",
+        "description": "Google's docs say the basic Viewer role cannot view Cloud Functions source. roles/viewer includes cloudfunctions.functions.sourceCodeGet. How to check yours.",
+        "og": "Google's docs say basic Viewer can't view Cloud Functions source. roles/viewer includes sourceCodeGet, and a Viewer-only identity downloaded it. How to check.",
+        "keywords": "GCP Viewer role, roles/viewer, cloudfunctions.functions.sourceCodeGet, generateDownloadUrl, Cloud Functions source code, GCP IAM, basic roles, service account keys, Google Cloud security, Nayeem Fardin",
         "about": ["Google Cloud IAM", "Cloud Security", "Privilege Escalation"],
         "tags": ["Google Cloud", "IAM", "Cloud Functions", "gcloud"],
-        "toc": [("docs", "What the docs say"), ("role", "What the role says"), ("why", "Why it matters"),
-                ("check", "Check your own projects"), ("fix", "What to do about it")],
-        "og_title": "Viewer can read<br/>your function<br/>source<span>.</span>",
+        "toc": [("docs", "Can Viewer see function source?"), ("role", "What the role definition says"),
+                ("why", "Why it matters"), ("check", "How to check who can download"), ("fix", "What to do about it")],
+        "og_title": "Viewer can<br/>download your<br/>function source<span>.</span>",
         "og_sub": "The docs say Viewer can't see function source. The role says otherwise.",
+        "faq": [
+            ["Can the GCP Viewer role see Cloud Functions source code?",
+             "Yes, on 1st-gen Cloud Functions as checked on 13 December 2026. The basic Viewer role (roles/viewer) includes cloudfunctions.functions.sourceCodeGet, and a Viewer-only identity downloaded a function's source archive."],
+            ["Which permission controls Cloud Functions source download?",
+             "cloudfunctions.functions.sourceCodeGet. The v1 API method projects.locations.functions.generateDownloadUrl checks it and returns a short-lived signed URL for the source archive."],
+            ["How do I check who can download function source in my project?",
+             "Run gcloud asset analyze-iam-policy at organisation scope with --full-resource-name set to the project, --permissions=cloudfunctions.functions.sourceCodeGet and --expand-groups. It needs the Cloud Asset API enabled."],
+        ],
     },
 ]
 
@@ -91,6 +112,25 @@ FONTS = '''  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <script defer src="/_vercel/speed-insights/script.js"></script>'''
 
 
+AUTHOR = {
+    "@type": "Person",
+    "@id": f"{SITE}/#person",
+    "name": "Nayeem Fardin",
+    "alternateName": "NFRohan",
+    "url": f"{SITE}/",
+    "jobTitle": "Software Engineer, Platform & Cloud Security",
+    "worksFor": {"@type": "Organization", "name": "Intelligent Machines", "url": "https://intelmachines.ai/"},
+    "sameAs": ["https://github.com/NFRohan", "https://www.linkedin.com/in/nayeemfardin/"],
+}
+BLOG_REF = {"@type": "Blog", "@id": f"{SITE}/blog/#blog", "name": "Nayeem Fardin: blog", "url": f"{SITE}/blog/"}
+
+
+def doc_title(seo):
+    """<title>: append the name when it still fits in ~70 characters."""
+    full = f"{seo} | Nayeem Fardin"
+    return full if len(full) <= 70 else seo
+
+
 def esc(s):
     return html.escape(s, quote=True)
 
@@ -107,14 +147,14 @@ def human_date(d):
     return f"{int(day)} {months[int(m) - 1]} {y}"
 
 
-def head(title, desc, url, og_desc, image, keywords, og_type, ld, extra_meta=""):
+def head(title, desc, url, og_desc, image, keywords, og_type, ld, extra_meta="", page_title=None):
     return f'''<!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{esc(title)} | Nayeem Fardin</title>
+  <title>{esc(page_title or title + " | Nayeem Fardin")}</title>
   <meta name="description"
     content="{esc(desc)}" />
   <meta name="author" content="Nayeem Fardin" />
@@ -209,6 +249,7 @@ def post_page(p, other):
     body = (SRC / p["body"]).read_text(encoding="utf-8")
     minutes = max(1, round(words(body) / 230))
     p["minutes"] = minutes
+    updated = p.get("updated", p["date"])
     ld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -218,16 +259,16 @@ def post_page(p, other):
                 "headline": p["title"],
                 "description": p["description"],
                 "url": url,
-                "mainEntityOfPage": url,
-                "image": image,
-                "author": {"@id": f"{SITE}/#person", "@type": "Person", "name": "Nayeem Fardin", "url": f"{SITE}/"},
-                "publisher": {"@id": f"{SITE}/#person"},
+                "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+                "image": {"@type": "ImageObject", "url": image, "width": 2400, "height": 1260},
+                "author": AUTHOR,
+                "publisher": AUTHOR,
                 "datePublished": iso(p["date"]),
-                "dateModified": iso(p["date"]),
+                "dateModified": iso(updated),
                 "wordCount": words(body),
                 "inLanguage": "en",
-                "isPartOf": {"@id": f"{SITE}/blog/#blog"},
-                "about": p["about"],
+                "isPartOf": BLOG_REF,
+                "about": [{"@type": "Thing", "name": a} for a in p["about"]],
                 "keywords": p["tags"],
             },
             {
@@ -238,13 +279,42 @@ def post_page(p, other):
                     {"@type": "ListItem", "position": 3, "name": p["title"]},
                 ],
             },
+            {
+                "@type": "FAQPage",
+                "@id": f"{url}#faq",
+                "mainEntity": [{"@type": "Question", "name": q,
+                                "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p.get("faq", [])],
+            },
         ],
     }
+    if not p.get("faq"):
+        ld["@graph"].pop()
     extra = (f'  <meta property="article:published_time" content="{iso(p["date"])}" />\n'
-             f'  <meta property="article:author" content="Nayeem Fardin" />\n')
-    toc = "\n".join(f'              <li><a href="#{a}">{esc(t)}</a></li>' for a, t in p["toc"])
+             f'  <meta property="article:modified_time" content="{iso(updated)}" />\n'
+             f'  <meta property="article:author" content="{SITE}/" />\n'
+             f'  <meta property="article:section" content="{esc(p["kicker"])}" />\n'
+             + "".join(f'  <meta property="article:tag" content="{esc(t)}" />\n' for t in p["tags"]))
+    faq_html = ""
+    if p.get("faq"):
+        items = "\n".join(f'''            <details class="faq">
+              <summary><span class="faq__n">Q.{i:02d}</span>{esc(q)}</summary>
+              <div class="faq__a">
+                <p>{esc(a)}</p>
+              </div>
+            </details>''' for i, (q, a) in enumerate(p["faq"], 1))
+        faq_html = f'''
+
+          <h2 id="faq">Questions</h2>
+          <div class="faq-list post-faq">
+{items}
+          </div>'''
+    toc_items = list(p["toc"]) + ([("faq", "Questions")] if p.get("faq") else [])
+    updated_html = (f' · updated <time datetime="{updated}">{human_date(updated)}</time>'
+                    if updated != p["date"] else "")
+    toc = "\n".join(f'              <li><a href="#{a}">{esc(t)}</a></li>' for a, t in toc_items)
     tags = "\n".join(f'              <span class="tech-tag">{esc(t)}</span>' for t in p["tags"])
-    out = head(p["title"], p["description"], url, p["og"], image, p["keywords"], "article", ld, extra)
+    out = head(p["title"], p["description"], url, p["og"], image, p["keywords"], "article", ld, extra,
+               page_title=doc_title(p.get("seo_title", p["title"])))
     out += f'''
   <main class="project-showcase post" id="main">
     <div class="container">
@@ -255,19 +325,29 @@ def post_page(p, other):
         <p class="case-eyebrow"><span>blog / {esc(p["kicker"])} / <time datetime="{p["date"]}">{human_date(p["date"])}</time> / {minutes} min read</span></p>
         <h1 class="project-showcase__title post__title">{esc(p["title"])}</h1>
         <p class="project-showcase__subtitle">{esc(p["subtitle"])}</p>
+        <p class="post__byline">By <a href="/#about" rel="author">Nayeem Fardin</a>, platform and cloud security
+          engineer at Intelligent Machines · <time datetime="{p["date"]}">{human_date(p["date"])}</time>{updated_html}</p>
       </header>
 
       <div class="project-showcase__content">
         <article class="project-showcase__body">
 
-{body.rstrip()}
+{body.rstrip()}{faq_html}
+
+          <aside class="post-author" aria-label="About the author">
+            <p class="post-author__name">Nayeem Fardin</p>
+            <p>Software engineer at Intelligent Machines in Dhaka, working on platform engineering and cloud security
+              across AWS and Google Cloud. I run read-only security audits of production cloud accounts every month;
+              posts here come from that work, with client details left out. <a href="/platform-security.html">More
+                on the work</a> · <a href="/#contact">contact</a></p>
+          </aside>
 
         </article>
 
         <aside class="project-sidebar">
           <div class="project-sidebar__section">
             <div class="project-sidebar__heading">Published</div>
-            <p class="project-sidebar__value"><time datetime="{p["date"]}">{human_date(p["date"])}</time> · {minutes} min read</p>
+            <p class="project-sidebar__value"><time datetime="{p["date"]}">{human_date(p["date"])}</time> · {minutes} min read{updated_html}</p>
           </div>
           <div class="project-sidebar__section">
             <div class="project-sidebar__heading">On this page</div>
@@ -322,9 +402,12 @@ def index_page(posts):
                 "description": desc,
                 "url": url,
                 "inLanguage": "en",
-                "author": {"@id": f"{SITE}/#person", "@type": "Person", "name": "Nayeem Fardin", "url": f"{SITE}/"},
-                "isPartOf": {"@id": f"{SITE}/#website"},
-                "blogPost": [{"@id": f"{SITE}/blog/{p['slug']}.html#article"} for p in posts],
+                "author": AUTHOR,
+                "blogPost": [{"@type": "BlogPosting", "@id": f"{SITE}/blog/{p['slug']}.html#article",
+                              "headline": p["title"], "url": f"{SITE}/blog/{p['slug']}.html",
+                              "datePublished": iso(p["date"]), "dateModified": iso(p.get("updated", p["date"])),
+                              "author": {"@id": f"{SITE}/#person", "@type": "Person", "name": "Nayeem Fardin"}}
+                             for p in posts],
             },
             {
                 "@type": "BreadcrumbList",
@@ -335,7 +418,7 @@ def index_page(posts):
             },
         ],
     }
-    out = head("Blog", desc, url, "Notes on platform engineering and cloud security: IAM, audits, incidents, and AI around production infrastructure.",
+    out = head("Blog: cloud security and platform engineering", desc, url, "Notes on platform engineering and cloud security: IAM, audits, incidents, and AI around production infrastructure.",
                f"{SITE}/og-image.png", "cloud security blog, platform engineering, GCP IAM, AWS security, AI security, Nayeem Fardin",
                "website", ld)
     cards = []
@@ -386,22 +469,27 @@ def feed(posts):
     for p in posts:
         y, m, d = map(int, p["date"].split("-"))
         import datetime
-        dt = datetime.datetime(y, m, d, 9, 0, tzinfo=datetime.timezone.utc)
-        pub = dt.strftime("%a, %d %b %Y %H:%M:%S +0000")
+        dt = datetime.datetime(y, m, d, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=6)))
+        pub = dt.strftime("%a, %d %b %Y %H:%M:%S +0600")
         link = f"{SITE}/blog/{p['slug']}.html"
+        full = (SRC / p["body"]).read_text(encoding="utf-8").replace('href="/', f'href="{SITE}/')
+        full = full.replace("]]>", "]]&gt;")
         items.append(f'''    <item>
       <title>{html.escape(p["title"])}</title>
       <link>{link}</link>
       <guid isPermaLink="true">{link}</guid>
       <pubDate>{pub}</pubDate>
+      <dc:creator>Nayeem Fardin</dc:creator>
       <description>{html.escape(p["description"])}</description>
+      <content:encoded><![CDATA[{full}]]></content:encoded>
     </item>''')
     newest = max(p["date"] for p in posts)
     import datetime
     y, m, d = map(int, newest.split("-"))
-    build = datetime.datetime(y, m, d, 9, 0, tzinfo=datetime.timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+    build = datetime.datetime(y, m, d, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=6))).strftime("%a, %d %b %Y %H:%M:%S +0600")
     return f'''<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Nayeem Fardin: blog</title>
     <link>{SITE}/blog/</link>

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog | Nayeem Fardin</title>
+  <title>Blog: cloud security and platform engineering | Nayeem Fardin</title>
   <meta name="description"
     content="The blog of Nayeem Fardin on platform engineering and cloud security: AWS and Google Cloud IAM, security audits, incident response, and using AI safely around production infrastructure." />
   <meta name="author" content="Nayeem Fardin" />
@@ -26,20 +26,48 @@
       "url": "https://nayeemfardin.dev/blog/",
       "inLanguage": "en",
       "author": {
-        "@id": "https://nayeemfardin.dev/#person",
         "@type": "Person",
+        "@id": "https://nayeemfardin.dev/#person",
         "name": "Nayeem Fardin",
-        "url": "https://nayeemfardin.dev/"
-      },
-      "isPartOf": {
-        "@id": "https://nayeemfardin.dev/#website"
+        "alternateName": "NFRohan",
+        "url": "https://nayeemfardin.dev/",
+        "jobTitle": "Software Engineer, Platform & Cloud Security",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Intelligent Machines",
+          "url": "https://intelmachines.ai/"
+        },
+        "sameAs": [
+          "https://github.com/NFRohan",
+          "https://www.linkedin.com/in/nayeemfardin/"
+        ]
       },
       "blogPost": [
         {
-          "@id": "https://nayeemfardin.dev/blog/keep-credentials-away-from-the-llm.html#article"
+          "@type": "BlogPosting",
+          "@id": "https://nayeemfardin.dev/blog/keep-credentials-away-from-the-llm.html#article",
+          "headline": "Keep cloud credentials away from the LLM",
+          "url": "https://nayeemfardin.dev/blog/keep-credentials-away-from-the-llm.html",
+          "datePublished": "2026-12-16T09:00:00+06:00",
+          "dateModified": "2026-12-17T09:00:00+06:00",
+          "author": {
+            "@id": "https://nayeemfardin.dev/#person",
+            "@type": "Person",
+            "name": "Nayeem Fardin"
+          }
         },
         {
-          "@id": "https://nayeemfardin.dev/blog/gcp-viewer-reads-function-source.html#article"
+          "@type": "BlogPosting",
+          "@id": "https://nayeemfardin.dev/blog/gcp-viewer-reads-function-source.html#article",
+          "headline": "GCP's basic Viewer role can download Cloud Functions source code",
+          "url": "https://nayeemfardin.dev/blog/gcp-viewer-reads-function-source.html",
+          "datePublished": "2026-12-16T09:00:00+06:00",
+          "dateModified": "2026-12-17T09:00:00+06:00",
+          "author": {
+            "@id": "https://nayeemfardin.dev/#person",
+            "@type": "Person",
+            "name": "Nayeem Fardin"
+          }
         }
       ]
     },
@@ -63,7 +91,7 @@
 }
   </script>
 
-  <meta property="og:title" content="Blog" />
+  <meta property="og:title" content="Blog: cloud security and platform engineering" />
   <meta property="og:description"
     content="Notes on platform engineering and cloud security: IAM, audits, incidents, and AI around production infrastructure." />
   <meta property="og:type" content="website" />
@@ -71,11 +99,11 @@
   <meta property="og:image" content="https://nayeemfardin.dev/og-image.png" />
   <meta property="og:image:width" content="2400" />
   <meta property="og:image:height" content="1260" />
-  <meta property="og:image:alt" content="Blog" />
+  <meta property="og:image:alt" content="Blog: cloud security and platform engineering" />
   <meta property="og:site_name" content="Nayeem Fardin" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Blog" />
+  <meta name="twitter:title" content="Blog: cloud security and platform engineering" />
   <meta name="twitter:description"
     content="Notes on platform engineering and cloud security: IAM, audits, incidents, and AI around production infrastructure." />
   <meta name="twitter:image" content="https://nayeemfardin.dev/og-image.png" />
@@ -163,12 +191,12 @@
         <article class="box work-card post-card reveal">
           <div class="work-card__bar bg-lime"><span>AI + CLOUD SECURITY</span><span><time datetime="2026-12-16">16 December 2026</time></span></div>
           <div class="work-card__body">
-            <h2 class="post-card__title"><a href="/blog/keep-credentials-away-from-the-llm.html">Keep credentials away from the LLM</a></h2>
-            <p>Why I would not point an AI agent at a cloud account to audit it, and the design I would build instead: a deterministic collector with the only credentials, and a model with none.</p>
-            <p class="work-card__stack">AWS · Google Cloud · Firebase · Prowler · MCP · LLMs · 8 min read</p>
+            <h2 class="post-card__title"><a href="/blog/keep-credentials-away-from-the-llm.html">Keep cloud credentials away from the LLM</a></h2>
+            <p>Should an AI agent audit your cloud account? Mostly no. The design I would build instead: deterministic code holds the only credentials, and the model works from a snapshot.</p>
+            <p class="work-card__stack">AWS · Google Cloud · Firebase · Prompt injection · MCP · LLMs · 8 min read</p>
             <div class="work-card__actions">
               <a class="btn btn--sm btn--strong" href="/blog/keep-credentials-away-from-the-llm.html">Read it →<span
-                  class="visually-hidden">: Keep credentials away from the LLM</span></a>
+                  class="visually-hidden">: Keep cloud credentials away from the LLM</span></a>
             </div>
           </div>
         </article>
@@ -176,12 +204,12 @@
         <article class="box work-card work-card--orange post-card reveal">
           <div class="work-card__bar bg-orange"><span>GOOGLE CLOUD IAM</span><span><time datetime="2026-12-16">16 December 2026</time></span></div>
           <div class="work-card__body">
-            <h2 class="post-card__title"><a href="/blog/gcp-viewer-reads-function-source.html">GCP&#x27;s Viewer role can download your Cloud Functions&#x27; source</a></h2>
-            <p>The docs say basic Viewer cannot see function source code. The role definition says it can, and so did a Viewer-only account. Why that matters, and how to check your own projects.</p>
-            <p class="work-card__stack">Google Cloud · IAM · Cloud Functions · gcloud · 3 min read</p>
+            <h2 class="post-card__title"><a href="/blog/gcp-viewer-reads-function-source.html">GCP&#x27;s basic Viewer role can download Cloud Functions source code</a></h2>
+            <p>The docs say basic Viewer cannot see function source code. The role definition says it can, and a Viewer-only identity downloaded it. Why that matters, and how to check your own projects.</p>
+            <p class="work-card__stack">Google Cloud · IAM · Cloud Functions · gcloud · 4 min read</p>
             <div class="work-card__actions">
               <a class="btn btn--sm btn--strong" href="/blog/gcp-viewer-reads-function-source.html">Read it →<span
-                  class="visually-hidden">: GCP&#x27;s Viewer role can download your Cloud Functions&#x27; source</span></a>
+                  class="visually-hidden">: GCP&#x27;s basic Viewer role can download Cloud Functions source code</span></a>
             </div>
           </div>
         </article>
